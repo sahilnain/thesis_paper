@@ -5,157 +5,107 @@
 \ExplSyntaxOn \cs_if_exist_use:NT \nicematrix@redefine@check@rerun \ExplSyntaxOff 
 \citation{wang2024towardsdataandknowledgedrivenai}
 \citation{wang2025empowering}
-\citation{wang2025empowering}
-\citation{wan24:_towards_efficient_neuro_symbolic_ai}
-\citation{wan24:_towards_efficient_neuro_symbolic_ai}
-\citation{wan24:_towards_efficient_neuro_symbolic_ai}
+\citation{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices}
+\citation{zhang19:_raven}
+\citation{wan25:_cogsys}
+\citation{liu2019survey}
+\citation{yin2026stella}
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}NVSA}{1}{section.2}\protected@file@percent }
 \def\@LN@column{2}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \centering  Scenario illustrating the complementary roles of neural and symbolic components in a neuro-symbolic system.}}{1}{figure.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{fig:nesym_example}{{1}{1}{\centering Scenario illustrating the complementary roles of neural and symbolic components in a neuro-symbolic system}{figure.caption.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Workload Selection}{1}{section.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Neuro-symbolic paradigms \cite  {wan24:_towards_efficient_neuro_symbolic_ai}.}}{1}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:nesym_paradigm}{{2}{1}{Neuro-symbolic paradigms \cite {wan24:_towards_efficient_neuro_symbolic_ai}}{figure.caption.2}{}}
-\citation{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices}
-\citation{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices}
-\citation{zhang19:_raven}
-\citation{wan25:_cogsys}
-\citation{wan24:_towards_efficient_neuro_symbolic_ai}
-\citation{wan25:_cogsys}
-\citation{yang25:_nsflow}
-\citation{liu2019survey}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \centering  End-to-end working of NVSA.}}{1}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:nvsa_complete}{{2}{1}{\centering End-to-end working of NVSA}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Target CGRA Platform}{1}{section.3}\protected@file@percent }
 \citation{yin2026stella}
 \citation{yin2026stella}
-\citation{yin2026stella}
-\def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}NVSA}{2}{subsection.2.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Implementation overview of the NVSA pipeline.}}{2}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:nvsa_complete}{{3}{2}{Implementation overview of the NVSA pipeline}{figure.caption.3}{}}
-\def\@LN@column{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}State-of-the-Art-Platforms}{2}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Target CGRA Platform}{2}{section.3}\protected@file@percent }
-\citation{wan24:_towards_efficient_neuro_symbolic_ai}
 \citation{wan25:_cogsys}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Overview of the STELLA SoC \cite  {yin2026stella}.}}{3}{figure.caption.4}\protected@file@percent }
-\newlabel{fig:soc_overview}{{4}{3}{Overview of the STELLA SoC \cite {yin2026stella}}{figure.caption.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}GPU Characterization}{3}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Profiling Setup}{3}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}End-to-End Analysis}{3}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Kernel Level Analysis}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Stella\cite  {yin2026stella}.}}{2}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:nvsa_complete}{{3}{2}{Stella\cite {yin2026stella}}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}GPU Characterization}{2}{section.4}\protected@file@percent }
+\newlabel{sec:gpu}{{IV}{2}{GPU Characterization}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Profiling Setup}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}End-to-End Analysis}{2}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Kernel Level Analysis}{2}{subsection.4.3}\protected@file@percent }
 \def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces NVSA end-to-end runtime breakdown for one RPM problem on RTX~4050 Laptop GPU.}}{3}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:nvsa_runtime}{{5}{3}{NVSA end-to-end runtime breakdown for one RPM problem on RTX~4050 Laptop GPU}{figure.caption.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Roofline analysis of the NVSA workload on the RTX~4050 Laptop GPU obtained using NVIDIA Nsight.}}{3}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:roofline}{{6}{3}{Roofline analysis of the NVSA workload on the RTX~4050 Laptop GPU obtained using NVIDIA Nsight}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces NVSA end-to-end runtime breakdown for one RPM problem on RTX~4050 Laptop GPU.}}{2}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:nvsa_runtime}{{4}{2}{NVSA end-to-end runtime breakdown for one RPM problem on RTX~4050 Laptop GPU}{figure.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Roofline analysis of the NVSA workload on the RTX~4050 Laptop GPU obtained using NVIDIA Nsight.}}{2}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:roofline}{{5}{2}{Roofline analysis of the NVSA workload on the RTX~4050 Laptop GPU obtained using NVIDIA Nsight}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Cosine Similarity}{2}{section.5}\protected@file@percent }
+\newlabel{sec:cosine}{{V}{2}{Cosine Similarity}{section.5}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Algorithmic re-formulation of cosine similarity}}{4}{figure.caption.8}\protected@file@percent }
-\newlabel{fig:cosine_similarity_mapping}{{7}{4}{Algorithmic re-formulation of cosine similarity}{figure.caption.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Hardware-oriented characterisation of neural and symbolic kernels. Bottleneck kernels are marked \textcolor {bottleneck}{$\dagger $}.}}{4}{table.caption.7}\protected@file@percent }
-\newlabel{tab:kernel_metrics}{{I}{4}{Hardware-oriented characterisation of neural and symbolic kernels. Bottleneck kernels are marked \textcolor {bottleneck}{$\dagger $}}{table.caption.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Cosine similarity}{4}{section.5}\protected@file@percent }
-\newlabel{sec:cosine}{{V}{4}{Cosine similarity}{section.5}{}}
-\newlabel{eq:norm}{{1}{4}{Cosine similarity}{equation.1}{}}
-\newlabel{eq:cossim}{{2}{4}{Cosine similarity}{equation.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Hardware-oriented characterisation of neural and symbolic kernels. Bottleneck kernels are marked \textcolor {bottleneck}{$\dagger $}.}}{3}{table.caption.6}\protected@file@percent }
+\newlabel{tab:kernel_metrics}{{I}{3}{Hardware-oriented characterisation of neural and symbolic kernels. Bottleneck kernels are marked \textcolor {bottleneck}{$\dagger $}}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Algorithmic re-formulation of cosine similarity}}{3}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:cosine_similarity_mapping}{{6}{3}{Algorithmic re-formulation of cosine similarity}{figure.caption.7}{}}
+\newlabel{eq:norm}{{1}{3}{Cosine Similarity}{equation.1}{}}
+\newlabel{eq:cossim}{{2}{3}{Cosine Similarity}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}CGRA Mapping}{3}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:cosine-baseline}{{\mbox  {V-A}}{3}{CGRA Mapping}{subsection.5.1}{}}
 \def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces CGRA mapping of baseline and mul adder tree}}{4}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:cosine_similairty_mapping_algorithm}{{8}{4}{CGRA mapping of baseline and mul adder tree}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Baseline Mapping}{4}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:cosine-baseline}{{\mbox  {V-A}}{4}{Baseline Mapping}{subsection.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Mul-Add Tree Reformulation}{4}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:cosine-muladd}{{\mbox  {V-B}}{4}{Mul-Add Tree Reformulation}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces CGRA mapping of baseline and mul adder tree}}{3}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:cosine_similairty_mapping_algorithm}{{7}{3}{CGRA mapping of baseline and mul adder tree}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Mul-Add Tree Reformulation}{3}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:cosine-muladd}{{\mbox  {V-B}}{3}{Mul-Add Tree Reformulation}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Latency comparison between baseline and improved cosine similarity mappings across vector lengths(Left axis). Configuration time as a percentage of total execution time, comparing chain lengths of 1, 2, 4 and 8 vectors(Right axis).}}{3}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:cosine_baseline_vs_improved}{{8}{3}{Latency comparison between baseline and improved cosine similarity mappings across vector lengths(Left axis). Configuration time as a percentage of total execution time, comparing chain lengths of 1, 2, 4 and 8 vectors(Right axis)}{figure.caption.9}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Latency comparison between baseline and improved cosine similarity mappings across vector lengths.}}{5}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:cosine_baseline_vs_improved}{{9}{5}{Latency comparison between baseline and improved cosine similarity mappings across vector lengths}{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Kernel Chaining}{5}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:cosine-chaining}{{\mbox  {V-C}}{5}{Kernel Chaining}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Kernel Chaining}{4}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:cosine-chaining}{{\mbox  {V-C}}{4}{Kernel Chaining}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Chaining of cosine similarity kernel launches.}}{4}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:sim_launch_chaining}{{9}{4}{Chaining of cosine similarity kernel launches}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Circular Kernels}{4}{section.6}\protected@file@percent }
+\newlabel{sec:circular}{{VI}{4}{Circular Kernels}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Reformulation as a Vector-to-Matrix Product}{4}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:circ-reformulation}{{\mbox  {VI-A}}{4}{Reformulation as a Vector-to-Matrix Product}{subsection.6.1}{}}
+\newlabel{eq:circulant}{{3}{4}{Reformulation as a Vector-to-Matrix Product}{equation.3}{}}
+\newlabel{eq:circ_corr}{{4}{4}{Reformulation as a Vector-to-Matrix Product}{equation.4}{}}
 \def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Chaining of cosine similarity kernel launches.}}{5}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:sim_launch_chaining}{{10}{5}{Chaining of cosine similarity kernel launches}{figure.caption.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Configuration time as a percentage of total execution time for the cosine similarity kernel, comparing chain lengths of 1, 2, and 5 vectors across vector lengths.}}{5}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:chaining}{{11}{5}{Configuration time as a percentage of total execution time for the cosine similarity kernel, comparing chain lengths of 1, 2, and 5 vectors across vector lengths}{figure.caption.12}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Circular Kernels}{5}{section.6}\protected@file@percent }
-\newlabel{sec:circular}{{VI}{5}{Circular Kernels}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Reformulation as a Vector-to-Matrix Product}{5}{subsection.6.1}\protected@file@percent }
-\newlabel{subsec:circ-reformulation}{{\mbox  {VI-A}}{5}{Reformulation as a Vector-to-Matrix Product}{subsection.6.1}{}}
-\newlabel{eq:circulant}{{3}{5}{Reformulation as a Vector-to-Matrix Product}{equation.3}{}}
-\newlabel{eq:circ_corr}{{4}{5}{Reformulation as a Vector-to-Matrix Product}{equation.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Example computations for circular correlation and convolution.}}{4}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:circ_kernel_formulation}{{10}{4}{Example computations for circular correlation and convolution}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Systolic mapping example of 2$\times $2 CGRA and further extended on 4$\times $4 CGRA.}}{4}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:circ_kernel_mapping}{{11}{4}{Systolic mapping example of 2$\times $2 CGRA and further extended on 4$\times $4 CGRA}{figure.caption.12}{}}
+\newlabel{eq:circ_conv}{{5}{4}{Reformulation as a Vector-to-Matrix Product}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}CGRA Mapping - Software}{4}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:circ-baseline}{{\mbox  {VI-B}}{4}{CGRA Mapping - Software}{subsection.6.2}{}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Example computations for circular correlation and convolution.}}{6}{figure.caption.13}\protected@file@percent }
-\newlabel{fig:circ_kernel_formulation}{{12}{6}{Example computations for circular correlation and convolution}{figure.caption.13}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Systolic mapping example of 2$\times $2 CGRA and further extended on 4$\times $4 CGRA.}}{6}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:circ_kernel_mapping}{{13}{6}{Systolic mapping example of 2$\times $2 CGRA and further extended on 4$\times $4 CGRA}{figure.caption.14}{}}
-\newlabel{eq:circ_conv}{{5}{6}{Reformulation as a Vector-to-Matrix Product}{equation.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Baseline Mapping}{6}{subsection.6.2}\protected@file@percent }
-\newlabel{subsec:circ-baseline}{{\mbox  {VI-B}}{6}{Baseline Mapping}{subsection.6.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Latency for baseline circular kernel mapping.}}{5}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:baseline_cgra_only}{{12}{5}{Latency for baseline circular kernel mapping}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-B}1}Improved scheduling}{5}{subsubsection.6.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-B}2}Coefficient Stationing}{5}{subsubsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-B}3}Improvements}{5}{subsubsection.6.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}CGRA Mapping - Memory}{5}{subsection.6.3}\protected@file@percent }
 \def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Expected memory read for circular correlation.}}{6}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:circ_kernel_expected_memory}{{14}{6}{Expected memory read for circular correlation}{figure.caption.15}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-B}1}Data Streamer Fetch Pattern}{6}{subsubsection.6.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-B}2}Analysis}{6}{subsubsection.6.2.2}\protected@file@percent }
-\def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Expected memory read for circular correlation.}}{7}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:circ_kernel_AGU_limitation}{{15}{7}{Expected memory read for circular correlation}{figure.caption.16}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Circular kernel mapping solution for circular correlation.}}{7}{figure.caption.17}\protected@file@percent }
-\newlabel{fig:circular_kernel_memory_solution}{{16}{7}{Circular kernel mapping solution for circular correlation}{figure.caption.17}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Improvements}{7}{subsection.6.3}\protected@file@percent }
-\newlabel{subsec:circ-improvements}{{\mbox  {VI-C}}{7}{Improvements}{subsection.6.3}{}}
-\def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Latency for baseline circular kernel mapping.}}{7}{figure.caption.18}\protected@file@percent }
-\newlabel{fig:baseline_cgra_only}{{17}{7}{Latency for baseline circular kernel mapping}{figure.caption.18}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Example scenario for interleaved execution.}}{7}{figure.caption.19}\protected@file@percent }
-\newlabel{fig:circular_kernel_a_stationary}{{18}{7}{Example scenario for interleaved execution}{figure.caption.19}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}1}Coefficient Stationing}{7}{subsubsection.6.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}2}Hardware Extensions}{7}{subsubsection.6.3.2}\protected@file@percent }
-\def\@LN@column{1}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}2a}Modular addressing}{8}{paragraph.6.3.2.1}\protected@file@percent }
-\newlabel{eq:modaddr}{{6}{8}{Modular addressing}{equation.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}2b}Zero-padding insertion}{8}{paragraph.6.3.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}2c}Odd-even coefficient packing}{8}{paragraph.6.3.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Gains with Improvements}{8}{subsection.6.4}\protected@file@percent }
-\newlabel{subsec:circ-gains}{{\mbox  {VI-D}}{8}{Gains with Improvements}{subsection.6.4}{}}
-\def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Baseline vs.\ improved circular kernel mapping: (a) SPM consumption, (b) execution time per call, and (c) compute and memory bandwidth utilisation as a function of vector length $L$.}}{8}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:circ-results}{{19}{8}{Baseline vs.\ improved circular kernel mapping: (a) SPM consumption, (b) execution time per call, and (c) compute and memory bandwidth utilisation as a function of vector length $L$}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Benchmark Setup}{8}{section.7}\protected@file@percent }
-\newlabel{sec:setup}{{VII}{8}{Benchmark Setup}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}CGRA Setup}{8}{subsection.7.1}\protected@file@percent }
-\newlabel{subsec:cgra-setup}{{\mbox  {VII-A}}{8}{CGRA Setup}{subsection.7.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}GPU Setup}{8}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:gpu-setup}{{\mbox  {VII-B}}{8}{GPU Setup}{subsection.7.2}{}}
-\citation{cogsys,nsflow}
-\citation{cogsys}
-\def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Comparison Platforms}{9}{subsection.7.3}\protected@file@percent }
-\newlabel{subsec:comparison}{{\mbox  {VII-C}}{9}{Comparison Platforms}{subsection.7.3}{}}
-\newlabel{eq:base-latency}{{7}{9}{Comparison Platforms}{equation.7}{}}
-\newlabel{eq:spatial}{{8}{9}{Comparison Platforms}{equation.8}{}}
-\newlabel{eq:temporal}{{9}{9}{Comparison Platforms}{equation.9}{}}
-\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VII-C}0a}Datatype alignment}{9}{paragraph.7.3.0.1}\protected@file@percent }
-\newlabel{eq:int8-circ}{{10}{9}{Datatype alignment}{equation.10}{}}
-\newlabel{eq:int8-cos}{{11}{9}{Datatype alignment}{equation.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Metrics}{9}{subsection.7.4}\protected@file@percent }
-\newlabel{subsec:metrics}{{\mbox  {VII-D}}{9}{Metrics}{subsection.7.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VII-D}1}Throughput per Processing Element}{9}{subsubsection.7.4.1}\protected@file@percent }
-\def\@LN@column{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces TP/PE comparison between the proposed CGRA mapping, CogSys, and NSFlow across vector lengths.}}{9}{figure.caption.21}\protected@file@percent }
-\newlabel{fig:tppe}{{20}{9}{TP/PE comparison between the proposed CGRA mapping, CogSys, and NSFlow across vector lengths}{figure.caption.21}{}}
-\newlabel{eq:tppe}{{12}{9}{Throughput per Processing Element}{equation.12}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VII-D}2}Energy-Delay Product}{9}{subsubsection.7.4.2}\protected@file@percent }
-\newlabel{eq:edp}{{13}{9}{Energy-Delay Product}{equation.13}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VIII}Results}{9}{section.8}\protected@file@percent }
-\newlabel{sec:results}{{VIII}{9}{Results}{section.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}CGRA vs.\ ASIC and FPGA}{9}{subsection.8.1}\protected@file@percent }
-\newlabel{subsec:vs-asic-fpga}{{\mbox  {VIII-A}}{9}{CGRA vs.\ ASIC and FPGA}{subsection.8.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}CGRA vs.\ GPU}{9}{subsection.8.2}\protected@file@percent }
-\newlabel{subsec:vs-gpu}{{\mbox  {VIII-B}}{9}{CGRA vs.\ GPU}{subsection.8.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VIII-B}1}Latency}{9}{subsubsection.8.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Example scenario for interleaved execution.}}{5}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:circular_kernel_a_stationary}{{13}{5}{Example scenario for interleaved execution}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Baseline vs.\ improved circular kernel mapping: execution time per call as a function of vector length $L$.}}{5}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:time_baseline_vs_improved_650MHz}{{14}{5}{Baseline vs.\ improved circular kernel mapping: execution time per call as a function of vector length $L$}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}1}Hardware Extensions}{5}{subsubsection.6.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}1a}Modular addressing}{5}{paragraph.6.3.1.1}\protected@file@percent }
+\newlabel{eq:modaddr}{{6}{5}{Modular addressing}{equation.6}{}}
 \bibcite{krizhevsky12:_imagenet_classification_deep_convolutional_neural_networks}{1}
 \bibcite{vaswani17:_attention_is_all_you_need}{2}
 \bibcite{martin2022twenty}{3}
 \bibcite{opencgra2020}{4}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Expected memory read for circular correlation.}}{6}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:circ_kernel_expected_memory}{{15}{6}{Expected memory read for circular correlation}{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Memory layout for circular kernels.}}{6}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:circ_kernel_AGU_limitation}{{16}{6}{Memory layout for circular kernels}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}1b}Zero-padding insertion}{6}{paragraph.6.3.1.2}\protected@file@percent }
+\def\@LN@column{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Circular kernel mapping solution for circular correlation.}}{6}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:circular_kernel_memory_solution}{{17}{6}{Circular kernel mapping solution for circular correlation}{figure.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Improved data streamer architecture.}}{6}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:hw_improvement}{{18}{6}{Improved data streamer architecture}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}1c}Odd-even coefficient packing}{6}{paragraph.6.3.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}2}Improvements}{6}{subsubsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{6}{section*.21}\protected@file@percent }
 \bibcite{cgrame2024}{5}
 \bibcite{vecpac2023}{6}
 \bibcite{liu2019survey}{7}
@@ -176,20 +126,11 @@
 \bibcite{wang2024towardsdataandknowledgedrivenai}{22}
 \bibcite{iea2025energyai}{23}
 \bibcite{wang2025empowering}{24}
-\def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Latency comparison between the proposed CGRA mapping and the GPU baseline for the circular and cosine similarity kernels.}}{10}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:gpu-latency}{{21}{10}{Latency comparison between the proposed CGRA mapping and the GPU baseline for the circular and cosine similarity kernels}{figure.caption.22}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces VSA backend runtime breakdown comparing the GPU baseline against the estimated CGRA-accelerated runtime.}}{10}{figure.caption.23}\protected@file@percent }
-\newlabel{fig:backend}{{22}{10}{VSA backend runtime breakdown comparing the GPU baseline against the estimated CGRA-accelerated runtime}{figure.caption.23}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VIII-B}2}Area and Energy}{10}{subsubsection.8.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}End-to-End Latency Estimate}{10}{subsection.8.3}\protected@file@percent }
-\newlabel{subsec:end-to-end}{{\mbox  {VIII-C}}{10}{End-to-End Latency Estimate}{subsection.8.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IX}Conclusion}{10}{section.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{10}{section*.24}\protected@file@percent }
-\def\@LN@column{2}
 \bibcite{yin2026stella}{25}
 \bibcite{rantonio2026hemaia}{26}
 \def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Baseline vs.\ improved circular kernel mapping: SPM consumption as a function of vector length $L$.}}{7}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:Improved_memory_consumption}{{19}{7}{Baseline vs.\ improved circular kernel mapping: SPM consumption as a function of vector length $L$}{figure.caption.20}{}}
 \def\@LN@column{2}
 \xdef \mintedoldcachechecksum{\detokenize{\minted@cachechecksum }}
-\gdef \@abspage@last{11}
+\gdef \@abspage@last{7}

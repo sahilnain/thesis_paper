@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.27)  2 JUN 2026 11:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.27)  3 JUN 2026 02:08
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**d:/masters_course/Thesis/Writing/conference-latex-template_10-17-19/conference_101719.tex
-(d:/masters_course/Thesis/Writing/conference-latex-template_10-17-19/conference_101719.tex
+**d:/masters_course/Thesis/Writing/thesis_paper/conference-latex-template_10-17-19/conference_101719.tex
+(d:/masters_course/Thesis/Writing/thesis_paper/conference-latex-template_10-17-19/conference_101719.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (IEEEtran.cls
@@ -818,27 +818,31 @@ File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ))) (C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count425
-) (conference_101719.aux)
+) (conference_101719.aux
+
+LaTeX Warning: Label `fig:nvsa_complete' multiply defined.
+
+)
 \openout1 = `conference_101719.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
 
 -- Lines per column: 56 (exact).
 (C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
@@ -866,192 +870,173 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count432
-Package hyperref Info: Link coloring ON on input line 41.
+Package hyperref Info: Link coloring ON on input line 37.
  (conference_101719.out) (conference_101719.out)
 \@outlinefile=\write5
 \openout5 = `conference_101719.out'.
 
 \c__nicematrix_shift_Ldots_last_row_dim=\dimen389
 \c__nicematrix_innersep_middle_dim=\dimen390
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 58.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 58.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 54.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
  (C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 58.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
  (C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<figures/NVSA_motivation.drawio.png, id=158, 845.1575pt x 418.56375pt>
+<figures/NVSA_motivation.drawio.png, id=93, 845.1575pt x 418.56375pt>
 File: figures/NVSA_motivation.drawio.png Graphic file (type png)
 <use figures/NVSA_motivation.drawio.png>
-Package pdftex.def Info: figures/NVSA_motivation.drawio.png  used on input line 99.
+Package pdftex.def Info: figures/NVSA_motivation.drawio.png  used on input line 89.
 (pdftex.def)             Requested size: 252.0pt x 124.80367pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/NeSym_paradigms.png, id=162, 1122.44344pt x 177.66376pt>
-File: figures/NeSym_paradigms.png Graphic file (type png)
-<use figures/NeSym_paradigms.png>
-Package pdftex.def Info: figures/NeSym_paradigms.png  used on input line 130.
-(pdftex.def)             Requested size: 252.0pt x 39.88586pt.
+<figures/working_perception.drawio.png, id=99, 1019.81pt x 534.99875pt>
+File: figures/working_perception.drawio.png Graphic file (type png)
+<use figures/working_perception.drawio.png>
+Package pdftex.def Info: figures/working_perception.drawio.png  used on input line 135.
+(pdftex.def)             Requested size: 252.0pt x 132.1983pt.
+
+LaTeX Warning: Reference `fig:soc_overview' on page 1 undefined on input line 143.
+
 [1{C:/Users/sahil/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
- <./figures/NVSA_motivation.drawio.png> <./figures/NeSym_paradigms.png>]
-<figures/working_perception.drawio.png, id=188, 1019.81pt x 534.99875pt>
-File: figures/working_perception.drawio.png Graphic file (type png)
-<use figures/working_perception.drawio.png>
-Package pdftex.def Info: figures/working_perception.drawio.png  used on input line 175.
-(pdftex.def)             Requested size: 252.0pt x 132.1983pt.
-
-Underfull \hbox (badness 1953) in paragraph at lines 186--191
-\OT1/ptm/m/n/10 co-sine sim-i-lar-ity (as-so-cia-tive mem-ory search). Chang-ing
- []
-
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 201.
-(C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
-File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-<figures/CGRA_SoC_overview.png, id=194, 664.73344pt x 569.12625pt>
+ <./figures/NVSA_motivation.drawio.png> <./figures/working_perception.drawio.png>]
+<figures/CGRA_SoC_overview.png, id=126, 664.73344pt x 569.12625pt>
 File: figures/CGRA_SoC_overview.png Graphic file (type png)
 <use figures/CGRA_SoC_overview.png>
-Package pdftex.def Info: figures/CGRA_SoC_overview.png  used on input line 214.
+Package pdftex.def Info: figures/CGRA_SoC_overview.png  used on input line 156.
 (pdftex.def)             Requested size: 201.60077pt x 172.60628pt.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[2 <./figures/working_perception.drawio.png>]
-<figures/nvsa_runtime_breakdown.png, id=222, 932.283pt x 513.5988pt>
+<figures/nvsa_runtime_breakdown.png, id=131, 932.283pt x 513.5988pt>
 File: figures/nvsa_runtime_breakdown.png Graphic file (type png)
 <use figures/nvsa_runtime_breakdown.png>
-Package pdftex.def Info: figures/nvsa_runtime_breakdown.png  used on input line 254.
+Package pdftex.def Info: figures/nvsa_runtime_breakdown.png  used on input line 178.
 (pdftex.def)             Requested size: 226.79846pt x 124.94331pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/roofline_nvsa.png, id=223, 453.1329pt x 345.81195pt>
+<figures/roofline_nvsa.png, id=132, 453.1329pt x 345.81195pt>
 File: figures/roofline_nvsa.png Graphic file (type png)
 <use figures/roofline_nvsa.png>
-Package pdftex.def Info: figures/roofline_nvsa.png  used on input line 261.
+Package pdftex.def Info: figures/roofline_nvsa.png  used on input line 185.
 (pdftex.def)             Requested size: 226.79846pt x 173.08496pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[3 <./figures/CGRA_SoC_overview.png> <./figures/nvsa_runtime_breakdown.png> <./figures/roofline_nvsa.png>]
-Overfull \hbox (65.69681pt too wide) in paragraph at lines 298--325
- [][] 
- []
-
-<figures/cosine_similarity_mapping.png, id=237, 1614.03pt x 593.21625pt>
+[2 <./figures/CGRA_SoC_overview.png> <./figures/nvsa_runtime_breakdown.png> <./figures/roofline_nvsa.png>]
+<figures/cosine_similarity_mapping.png, id=149, 1614.03pt x 593.21625pt>
 File: figures/cosine_similarity_mapping.png Graphic file (type png)
 <use figures/cosine_similarity_mapping.png>
-Package pdftex.def Info: figures/cosine_similarity_mapping.png  used on input line 354.
+Package pdftex.def Info: figures/cosine_similarity_mapping.png  used on input line 263.
 (pdftex.def)             Requested size: 252.0pt x 92.61739pt.
-<figures/cosine_similairty_mapping_algorithm.png, id=238, 2480.26625pt x 738.76pt>
+<figures/cosine_similairty_mapping_algorithm.png, id=150, 2480.26625pt x 738.76pt>
 File: figures/cosine_similairty_mapping_algorithm.png Graphic file (type png)
 <use figures/cosine_similairty_mapping_algorithm.png>
-Package pdftex.def Info: figures/cosine_similairty_mapping_algorithm.png  used on input line 361.
+Package pdftex.def Info: figures/cosine_similairty_mapping_algorithm.png  used on input line 270.
 (pdftex.def)             Requested size: 252.0pt x 75.05266pt.
-[4 <./figures/cosine_similarity_mapping.png> <./figures/cosine_similairty_mapping_algorithm.png>]
-<figures/cosine_baseline_vs_improved.pdf, id=254, 787.60245pt x 451.61937pt>
-File: figures/cosine_baseline_vs_improved.pdf Graphic file (type pdf)
-<use figures/cosine_baseline_vs_improved.pdf>
-Package pdftex.def Info: figures/cosine_baseline_vs_improved.pdf  used on input line 425.
-(pdftex.def)             Requested size: 226.79846pt x 130.04285pt.
-<figures/sim_launch_chaining.drawio.png, id=258, 914.66719pt x 353.06906pt>
+<figures/kernel_latency_ctpct.pdf, id=155, 513.1762pt x 314.01857pt>
+File: figures/kernel_latency_ctpct.pdf Graphic file (type pdf)
+<use figures/kernel_latency_ctpct.pdf>
+Package pdftex.def Info: figures/kernel_latency_ctpct.pdf  used on input line 314.
+(pdftex.def)             Requested size: 226.79846pt x 138.77711pt.
+ [3 <./figures/cosine_similarity_mapping.png> <./figures/cosine_similairty_mapping_algorithm.png> <./figures/kernel_latency_ctpct.pdf>]
+<figures/sim_launch_chaining.drawio.png, id=228, 914.66719pt x 353.06906pt>
 File: figures/sim_launch_chaining.drawio.png Graphic file (type png)
 <use figures/sim_launch_chaining.drawio.png>
-Package pdftex.def Info: figures/sim_launch_chaining.drawio.png  used on input line 463.
+Package pdftex.def Info: figures/sim_launch_chaining.drawio.png  used on input line 343.
 (pdftex.def)             Requested size: 252.0pt x 97.27477pt.
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-<figures/chaining_cfg_pct.pdf, id=259, 715.39899pt x 414.82477pt>
-File: figures/chaining_cfg_pct.pdf Graphic file (type pdf)
-<use figures/chaining_cfg_pct.pdf>
-Package pdftex.def Info: figures/chaining_cfg_pct.pdf  used on input line 470.
-(pdftex.def)             Requested size: 252.0pt x 146.1213pt.
-<figures/circ_kernel_formulation.drawio.png, id=261, 824.07875pt x 455.7025pt>
-File: figures/circ_kernel_formulation.drawio.png Graphic file (type png)
-<use figures/circ_kernel_formulation.drawio.png>
-Package pdftex.def Info: figures/circ_kernel_formulation.drawio.png  used on input line 493.
-(pdftex.def)             Requested size: 252.0pt x 139.35411pt.
-[5 <./figures/cosine_baseline_vs_improved.pdf> <./figures/sim_launch_chaining.drawio.png> <./figures/chaining_cfg_pct.pdf>]
-<figures/circ_kernel_mapping.png, id=443, 1864.9675pt x 623.32875pt>
+pdfTeX warning: pdflatex (file ./figures/circ_kernel_formulation.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figures/circ_kernel_formulation.pdf, id=230, 594.30032pt x 328.3467pt>
+File: figures/circ_kernel_formulation.pdf Graphic file (type pdf)
+<use figures/circ_kernel_formulation.pdf>
+Package pdftex.def Info: figures/circ_kernel_formulation.pdf  used on input line 359.
+(pdftex.def)             Requested size: 201.60077pt x 111.38087pt.
+<figures/circ_kernel_mapping.png, id=235, 1864.9675pt x 623.32875pt>
 File: figures/circ_kernel_mapping.png Graphic file (type png)
 <use figures/circ_kernel_mapping.png>
-Package pdftex.def Info: figures/circ_kernel_mapping.png  used on input line 562.
+Package pdftex.def Info: figures/circ_kernel_mapping.png  used on input line 415.
 (pdftex.def)             Requested size: 252.0pt x 84.22183pt.
-<figures/circ_kernel_expected_memory.png, id=447, 952.55875pt x 640.3925pt>
-File: figures/circ_kernel_expected_memory.png Graphic file (type png)
-<use figures/circ_kernel_expected_memory.png>
-Package pdftex.def Info: figures/circ_kernel_expected_memory.png  used on input line 586.
-(pdftex.def)             Requested size: 252.0pt x 169.41005pt.
-<figures/circ_kernel_AGU_limitation.png, id=451, 786.94pt x 808.01875pt>
-File: figures/circ_kernel_AGU_limitation.png Graphic file (type png)
-<use figures/circ_kernel_AGU_limitation.png>
-Package pdftex.def Info: figures/circ_kernel_AGU_limitation.png  used on input line 604.
-(pdftex.def)             Requested size: 252.0pt x 258.7439pt.
-<figures/circular_kernel_memory_solution.png, id=452, 2017.5375pt x 545.03625pt>
-File: figures/circular_kernel_memory_solution.png Graphic file (type png)
-<use figures/circular_kernel_memory_solution.png>
-Package pdftex.def Info: figures/circular_kernel_memory_solution.png  used on input line 611.
-(pdftex.def)             Requested size: 252.0pt x 68.07114pt.
-<figures/baseline_cgra_only.png, id=454, 642.7212pt x 436.9926pt>
+[4 <./figures/sim_launch_chaining.drawio.png> <./figures/circ_kernel_formulation.pdf> <./figures/circ_kernel_mapping.png>]
+<figures/baseline_cgra_only.png, id=267, 642.7212pt x 436.9926pt>
 File: figures/baseline_cgra_only.png Graphic file (type png)
 <use figures/baseline_cgra_only.png>
-Package pdftex.def Info: figures/baseline_cgra_only.png  used on input line 628.
+Package pdftex.def Info: figures/baseline_cgra_only.png  used on input line 436.
 (pdftex.def)             Requested size: 252.0pt x 171.33327pt.
- [6 <./figures/circ_kernel_formulation.drawio.png> <./figures/circ_kernel_mapping.png> <./figures/circ_kernel_expected_memory.png>]
-<figures/circular_kernel_a_stationary.png, id=470, 718.685pt x 491.8375pt>
+
+Underfull \hbox (badness 4913) in paragraph at lines 453--463
+ \OT1/ptm/m/it/10 2) Co-ef-fi-cient Sta-tion-ing: [][][] \OT1/ptm/m/n/10 The lim-it-ing II fac-tor of
+ []
+
+<figures/circular_kernel_a_stationary.png, id=271, 718.685pt x 491.8375pt>
 File: figures/circular_kernel_a_stationary.png Graphic file (type png)
 <use figures/circular_kernel_a_stationary.png>
-Package pdftex.def Info: figures/circular_kernel_a_stationary.png  used on input line 666.
+Package pdftex.def Info: figures/circular_kernel_a_stationary.png  used on input line 466.
 (pdftex.def)             Requested size: 252.0pt x 172.4534pt.
+<figures/time_baseline_vs_improved_650MHz.png, id=273, 643.6045pt x 388.2505pt>
+File: figures/time_baseline_vs_improved_650MHz.png Graphic file (type png)
+<use figures/time_baseline_vs_improved_650MHz.png>
+Package pdftex.def Info: figures/time_baseline_vs_improved_650MHz.png  used on input line 479.
+(pdftex.def)             Requested size: 252.0pt x 152.01543pt.
+<figures/circ_kernel_expected_memory.png, id=275, 952.55875pt x 640.3925pt>
+File: figures/circ_kernel_expected_memory.png Graphic file (type png)
+<use figures/circ_kernel_expected_memory.png>
+Package pdftex.def Info: figures/circ_kernel_expected_memory.png  used on input line 491.
+(pdftex.def)             Requested size: 252.0pt x 169.41005pt.
+
+Underfull \hbox (badness 4316) in paragraph at lines 496--502
+[]\OT1/ptm/m/n/10 Two re-quire-ments emerge: cir-cu-lar wrap-ping at the
+ []
+
+<figures/circ_kernel_AGU_limitation.png, id=279, 786.94pt x 808.01875pt>
+File: figures/circ_kernel_AGU_limitation.png Graphic file (type png)
+<use figures/circ_kernel_AGU_limitation.png>
+Package pdftex.def Info: figures/circ_kernel_AGU_limitation.png  used on input line 505.
+(pdftex.def)             Requested size: 252.0pt x 258.7439pt.
+<figures/circular_kernel_memory_solution.png, id=280, 2017.5375pt x 545.03625pt>
+File: figures/circular_kernel_memory_solution.png Graphic file (type png)
+<use figures/circular_kernel_memory_solution.png>
+Package pdftex.def Info: figures/circular_kernel_memory_solution.png  used on input line 512.
+(pdftex.def)             Requested size: 252.0pt x 68.07114pt.
 
 
-LaTeX Warning: Reference `alg:circular_kernel_a_stationary' on page 7 undefined on input line 680.
+pdfTeX warning: pdflatex (file ./figures/hw_improvement.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figures/hw_improvement.pdf, id=281, 1570.90881pt x 1174.3875pt>
+File: figures/hw_improvement.pdf Graphic file (type pdf)
+<use figures/hw_improvement.pdf>
+Package pdftex.def Info: figures/hw_improvement.pdf  used on input line 526.
+(pdftex.def)             Requested size: 252.0pt x 188.38966pt.
 
-[7 <./figures/circ_kernel_AGU_limitation.png> <./figures/circular_kernel_memory_solution.png> <./figures/baseline_cgra_only.png> <./figures/circular_kernel_a_stationary.png>]
-Overfull \hbox (14.90413pt too wide) detected at line 699
+Overfull \hbox (14.90413pt too wide) detected at line 538
 [][][][] \OT1/cmr/m/n/10 = [] + []  [] \OML/cmm/m/it/10 ;
  []
 
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 717.
-(C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+[5 <./figures/baseline_cgra_only.png> <./figures/circular_kernel_a_stationary.png> <./figures/time_baseline_vs_improved_650MHz.png>]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 549.
+ (C:\Users\sahil\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-) [8]
-
-LaTeX Warning: Reference `subsec:sota' on page 9 undefined on input line 807.
-
-
-LaTeX Warning: Citation `cogsys' on page 9 undefined on input line 809.
-
-
-LaTeX Warning: Citation `nsflow' on page 9 undefined on input line 809.
-
-
-LaTeX Warning: Citation `cogsys' on page 9 undefined on input line 837.
-
-[9]
-Underfull \hbox (badness 3343) in paragraph at lines 943--957
- \OT1/ptm/m/it/10 2) Area and En-ergy: [][][] \OT1/ptm/m/n/10 The base-line CGRA oc-cu-pies
+)
+Underfull \hbox (badness 2073) in paragraph at lines 555--561
+\OT1/ptm/m/n/10 whereas the 64-bit SPM in-ter-face de-liv-ers even-aligned
  []
 
-
-LaTeX Warning: Reference `sec:gpu' on page 10 undefined on input line 963.
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 1218--1219
+<figures/circular_memory_comparison.pdf, id=304, 541.6187pt x 331.41391pt>
+File: figures/circular_memory_comparison.pdf Graphic file (type pdf)
+<use figures/circular_memory_comparison.pdf>
+Package pdftex.def Info: figures/circular_memory_comparison.pdf  used on input line 573.
+(pdftex.def)             Requested size: 252.0pt x 154.19688pt.
+[6 <./figures/circ_kernel_expected_memory.png> <./figures/circ_kernel_AGU_limitation.png> <./figures/circular_kernel_memory_solution.png> <./figures/hw_improvement.pdf>]
+Underfull \hbox (badness 1558) in paragraph at lines 1037--1038
 []\OT1/ptm/m/n/8 Google Deep-Mind, ``Al-phaGo,'' 2026. [On-line]. Avail-able: [][]$https : / /
  []
 
-[10]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1063,10 +1048,8 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[11
-
-]
-runsystem(latexminted cleantemp  --timestamp 20260602110344 ECA1CEF7BCAA9FFC8D2EBDA244618663)...disabled (restricted).
+[7 <./figures/circular_memory_comparison.pdf>]
+runsystem(latexminted cleantemp  --timestamp 20260603020813 ECA1CEF7BCAA9FFC8D2EBDA244618663)...disabled (restricted).
 
  (conference_101719.aux)
  ***********
@@ -1077,21 +1060,24 @@ L3 programming layer <2025-12-24>
 
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `conference_101719.out' has not changed.
-(rerunfilecheck)             Checksum: 2D3C41107B58CF74F3D6B95EE2B6EBC6;5369.
+(rerunfilecheck)             Checksum: 9722A87B1F57A6C32A38815DB08B209F;3110.
  ) 
 Here is how much of TeX's memory you used:
- 31424 strings out of 467871
- 667818 string characters out of 5418376
- 1174853 words of memory out of 5000000
- 59729 multiletter control sequences out of 15000+600000
- 672034 words of font info for 133 fonts, out of 8000000 for 9000
+ 31324 strings out of 467871
+ 666761 string characters out of 5418376
+ 1175180 words of memory out of 5000000
+ 59667 multiletter control sequences out of 15000+600000
+ 671720 words of font info for 132 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 86i,11n,93p,1557b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 86i,11n,93p,1570b,622s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/sahil/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on conference_101719.pdf (11 pages, 2247442 bytes).
+Output written on conference_101719.pdf (7 pages, 3444662 bytes).
 PDF statistics:
- 629 PDF objects out of 1000 (max. 8388607)
- 118 named destinations out of 1000 (max. 500000)
- 399 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 521 PDF objects out of 1000 (max. 8388607)
+ 84 named destinations out of 1000 (max. 500000)
+ 276 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -30,14 +30,10 @@
 \usepackage{xcolor}
 
 % Define your colors
-\definecolor{mygreen}{RGB}{180,220,180}
-\definecolor{myblue}{RGB}{180,200,230}
-\definecolor{myyellow}{RGB}{255,240,180}
-\definecolor{mypurple}{RGB}{210,180,220}
-
 \definecolor{bottleneck}{RGB}{162, 45, 45}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
 \begin{document}
 
 \title{Neuro-Symbolic AI x CGRA
@@ -72,28 +68,22 @@ CGRA, NVSA,
 \end{IEEEkeywords}
 
 \section{Introduction}
-A growing body of research has turned its attention towards
-higher-order cognitive capabilities in AI. One prominent paradigm pursuing these goals is Neuro-Symbolic
-(NeSy) AI, illustrated in \ref{fig:nesym_example}, which seeks to combine the robust perceptual
-learning capabilities of neural networks with the structured reasoning and interpretability
-offered by symbolic systems \cite{wang2024towardsdataandknowledgedrivenai}, introducing 
-significant heterogeneity in compute demands.
+Neuro-Symbolic (NeSy) AI, Figure~\ref{fig:nesym_example}, couples the perceptual
+learning of neural networks with the structured, interpretable reasoning of symbolic
+systems~\cite{wang2024towardsdataandknowledgedrivenai}, yielding markedly heterogeneous
+compute demands. This heterogeneity is most consequential at the edge, where inference is
+pushed close to the data source for lower latency, data privacy, and reduced energy
+burden~\cite{wang2025empowering}, yet under power, memory, and real-time budgets that render
+general-purpose platforms unsuitable. Supporting NeSy workloads within these limits therefore
+demands accelerators that simultaneously deliver high throughput, energy efficiency, and
+enough flexibility to absorb the irregular patterns of hybrid execution.
 
-Compounding this challenge is the broader context of AI's escalating energy demands. In response, 
-significant research effort has been directed towards edge AI, the paradigm of deploying AI 
-inference close to the data source, with the goals of reducing latency, preserving data privacy, 
-and alleviating the energy burden \cite{wang2025empowering}. Edge deployment, however, 
-imposes stringent constraints on power budgets, memory capacity, and real-time response 
-requirements, making general-purpose computing platforms increasingly unsuitable for many 
-AI workloads \cite{wang2025empowering}.
-
-The convergence of these two pressures, the need to support NeSy workloads in the tight resource 
-constraints of edge deployment, creates a compelling case for rethinking
-hardware design for AI acceleration. Effective accelerators must simultaneously deliver
-high computational throughput, energy efficiency, and sufficient architectural flexibility to
-accommodate the diverse and irregular computational patterns characteristic of hybrid
-neuro-symbolic execution.
-
+This work addresses three coupled hardware challenges: (i)~the absence of accelerators matched
+to the heterogeneous compute of NeSy workloads; (ii)~the stringent power, memory, and latency
+budgets of edge deployment; and (iii)~the need for an architecture flexible enough to extend
+across a broad, evolving workload range within and beyond NeSy AI. Coarse-Grained
+Reconfigurable Architectures (CGRAs) are a compelling candidate; this work systematically
+investigates their suitability for accelerating NeSy AI at the edge.
 \begin{figure}[h]
   \centering
   \includegraphics[width=\linewidth]{figures/NVSA_motivation.drawio}
@@ -102,152 +92,86 @@ neuro-symbolic execution.
   \label{fig:nesym_example}
 \end{figure}
 
-This thesis addresses three interconnected hardware challenges that arise from the emergence of
-NeSy AI and its deployment at the edge:
-\begin{enumerate}
-    \item The lack of dedicated hardware accelerators capable of efficiently handling the
-        heterogeneous computational demands of NeSy workloads.
-    \item The need to satisfy the stringent power, memory, and latency constraints imposed by
-        edge AI deployment.
-    \item The requirement for an accelerator architecture with sufficient flexibility to support,
-        or to be extended towards, a broad and evolving range of computational workloads within
-        and beyond NeSy AI.
-\end{enumerate}
+% \section{Workload Selection}
+% NeSy systems span a broad design space; Figure~\ref{fig:nesym_paradigm} classifies existing
+% approaches into five integration paradigms~\cite{wan24:_towards_efficient_neuro_symbolic_ai}.
+% A target was selected against four hardware-oriented criteria: clean neural/symbolic separation
+% (widening the design space), a symbolic part forming a separate and significant share of
+% runtime, kernel regularity enabling reliable profiling, and code availability for reproducible
+% benchmarking. \textbf{Neuro$|$Symbolic} best satisfies these, its pipeline places both engines
+% on the critical path while the clean boundary permits independent analysis and flexible mapping.
+% Its canonical instance, the Neuro Vector-Symbolic Architecture (NVSA), solves Raven's Progressive
+% Matrices (RPMs) by embedding the input via the neural engine and reasoning over it
+% symbolically~\cite{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices},
+% with a public IBM reference implementation enabling direct benchmarking.
 
-Coarse-Grained Reconfigurable Architectures (CGRAs) offer a compelling candidate solution. 
-The central aim of this thesis is therefore to systematically investigate the suitability of
-CGRA-based architectures for accelerating neuro-symbolic AI workloads, with particular emphasis
-on edge deployment scenarios.
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=\linewidth]{figures/nesym_paradigms.png}
+%   \caption{\centering NsSy paradigms.}
+%   \label{fig:nesym_paradigm}
+% \end{figure}
 
-\section{Workload Selection}
-NeSy AI spans a considerably broader design space in terms of how neural and symbolic components
-are combined and interact. Figure~\ref{fig:nesym_paradigm} presents a taxonomy classifying existing
-NeSy approaches into five distinct integration paradigms
-\cite{wan24:_towards_efficient_neuro_symbolic_ai}.
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\linewidth]{figures/NeSym_paradigms.png}
-  \caption{Neuro-symbolic paradigms \cite{wan24:_towards_efficient_neuro_symbolic_ai}.}
-  \label{fig:nesym_paradigm}
-\end{figure}
-
-A target workload was selected against four hardware-oriented criteria: a clean separation between 
-neural and symbolic engines (widening the hardware design space), a symbolic part that constitutes 
-a separate and significant fraction of total execution time, kernel regularity (recurring, 
-well-structured kernels enabling reliable profiling), and code availability for reproducible 
-benchmarking. 
-
-\textbf{Neuro$|$Symbolic} emerges as the most suitable target. Its 
-pipelined architecture ensures that both the neural and symbolic engines reside on the critical
-path, and the clean boundary between them supports independent analysis and flexible mapping
-strategies. A well-known example of this paradigm is the Neuro Vector Symbolic Architecture
-(NVSA), which solves Raven's Progressive Matrices (RPMs) by first producing high-dimensional
-embeddings of the input space using the neural engine, then using the symbolic engine as the
-substrate for structured reasoning
-\cite{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices}.
-The public availability of IBM's reference implementation further facilitates direct benchmarking
-against existing platforms.
-
-\subsection{NVSA}
-NVSA solves Raven's Progressive Matrices (RPMs) in two cascaded stages, Figure~\ref{fig:nvsa_complete}. 
-A neural frontend first
-processes the context panels to extract structured attribute information, which is then passed to
-a VSA-based symbolic backend that applies algebraic reasoning to predict the missing panel. The
-predicted representation is finally matched against the candidate panels to select the most
-consistent completion.
-
-The pipeline operates on five object attributes (type, size, colour, position, and number) 
-\cite{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices}.
-Each attribute is assigned a codebook of randomly initialised bipolar dense vectors 
-of dimension d = 512. A composite dictionary $\mathbf{W}$ is then constructed by
-computing the five-way multiplicative binding (Hadamard product) across all five codebooks,
-yielding a unique $d$-dimensional vector for every possible single-object combination. This
-dictionary is generated once and kept frozen throughout training and inference.
-
-In the neural frontend, a ResNet-18 processes each context panel to produce per-attribute probability mass
-functions (PMFs) for all objects present. The frontend and backend together operate on the PMFs
-of these attributes, governed by predefined rules which reflect the rule set of the 
-RAVEN RPM benchmark \cite{zhang19:_raven}.
+\section{NVSA}
+NVSA was selected because it provides a clear neural/symbolic separation, a significant symbolic 
+workload, regular kernels for profiling, and publicly available code. It operates in two 
+cascaded stages, Figure~\ref{fig:nvsa_complete}: a ResNet-18 frontend
+processes context panels into per-attribute probability mass functions (PMFs) over five object
+attributes (type, size, colour, position, number)~
+\cite{hersche23:_neuro_vector_symbolic_architecture_solving_ravens_progressive_matrices};
+a VSA backend then applies algebraic reasoning to predict the missing panel, selecting the
+candidate whose PMFs minimise the Jensen-Shannon Divergence (JSD) against the prediction. Each
+attribute owns a codebook of randomly initialised bipolar dense vectors ($d=512$); a composite
+dictionary $\mathbf{W}$, the five-way multiplicative binding (Hadamard product) across
+codebooks, is generated once and frozen. Backend PMFs are carried as binary sparse block-code
+VSA vectors ($d=1024$) under the RAVEN rule set~\cite{zhang19:_raven}, with all rules decomposing
+into four primitives: binding (circular convolution), unbinding (circular
+correlation), bundling (weighted addition), and cosine similarity (associative memory search).
+As fixed-point conversion costs only ${\sim}0.2\%$ accuracy~\cite{wan25:_cogsys} and the target
+lacks floating-point units, all mapping and analysis use fixed-point arithmetic.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=\linewidth]{figures/working_perception.drawio.png}
-  \caption{Implementation overview of the NVSA pipeline.}
+  \caption{\centering End-to-end working of NVSA.}
   \label{fig:nvsa_complete}
 \end{figure}
 
-The PMFs produced by the frontend are subsequently transformed into binary sparse block code VSA
-representations with $d = 1024$, within which the symbolic backend performs rule detection and
-execution to predict the attribute PMFs of the missing panel. The final answer is selected by
-identifying the candidate panel whose PMFs minimise the Jensen-Shannon Divergence (JSD) against
-the predicted distribution. 
-
-All backend rules decompose into the same primitive set, binding (block-wise circular convolution), 
-unbinding (block-wise circular correlation), bundling (weighted addition), and 
-cosine similarity (associative memory search). Changing NVSA from floating point to 32 bit fixed 
-point reduces accuracy by only ~0.2\% \cite{wan25:_cogsys}; as the target hardware does not 
-support floating point operations, all mapping and analysis is conducted in fixed-point arithmetic.
-
-\subsection{State-of-the-Art-Platforms}
-Several works have studied NVSA and related NeSy workloads on existing and custom hardware. 
-Wan et al.\cite{wan24:_towards_efficient_neuro_symbolic_ai} profile NVSA across CPU, GPU, and embedded 
-platforms using the IBM open-source implementation, reporting that the symbolic backend accounts 
-for 92.1\% of total inference time while contributing only 19\% of total FLOPs, with symbolic 
-kernels exhibiting ALU utilisation below 5\%, L1 cache hit rates around 30\%, and DRAM bandwidth 
-utilisation near 90\%, confirming that symbolic operations are severely memory-bounded. 
-CogSys \cite{wan25:_cogsys} is a custom digital ASIC targeting VSA-based NeSy workloads, 
-featuring reconfigurable neuro/symbolic processing elements arranged in 16 arrays of 32$\times$32 
-(16,384 PEs at 800 MHz) and occupying 4 mm² at 1.48 W under TSMC 28 nm. NSFlow \cite{yang25:_nsflow} is 
-an end-to-end FPGA framework that automatically generates dataflow architectures for NeSy workloads, 
-deployed on an AMD Alveo U250 at 272 MHz with mixed-precision (INT8/INT4) support. Across all three 
-works, reported metrics are predominantly relative speedups normalised to a per-paper baseline, 
-making quantitative cross-platform comparison difficult.
-
 \section{Target CGRA Platform}
-CGRAs occupy a position between the energy efficiency of ASICs and the programmability of general-purpose 
-processors, offering higher energy efficiency than GPUs and CPUs and greater flexibility than ASICs 
-\cite{liu2019survey}. 
+CGRAs sit between the energy efficiency of ASICs and the programmability of general-purpose
+processors~\cite{liu2019survey}. This study targets STELLA~\cite{yin2026stella}, a spatio-temporal
+CGRA, Figure~\ref{fig:soc_overview}, synthesised in TSMC 16\,nm FinFET and driven by a RISC-V host
+over AXI: a $4\times4$ cardinal fabric of 64-bit vectorised PEs runs at up to 650\,MHz at 0.8\,V,
+the host dispatching work via CSR writes while a DMA engine streams bulk transfers between external
+memory and the on-chip SPM. The SPM holds 128\,kB across 32 banks, accessed at 64-bit granularity
+by 16 Narrow Data Streamers (8 readers, 8 writers). Each tile carries three functional units, a
+vectorisable ALU and MAC (8-, 16-, 32-bit fixed point) and a LUT. Every streamer owns an Address
+Generation Unit (AGU) computing addresses through an 8-dimensional affine form
+$\text{address} = \text{bias} + \sum_{i=0}^{7}\text{index}[i]\times\text{t\_stride}[i]$, each
+dimension independently bounded, compactly describing multi-dimensional access without software
+overhead.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.8\linewidth]{figures/CGRA_SoC_overview.png}
-  \caption{Overview of the STELLA SoC \cite{yin2026stella}.}
-  \label{fig:soc_overview}
+  \caption{Stella\cite{yin2026stella}.}
+  \label{fig:nvsa_complete}
 \end{figure}
 
-This study targets a spatio-temporal CGRA accelerator \cite{yin2026stella}, Figure~\ref{fig:soc_overview} 
-controlled by a RISC-V host via an AXI 
-network and synthesized in TSMC 16 nm FinFET. The accelerator comprises a 4$\times$4 cardinal fabric of 
-64-bit vectorised PEs operating at up to 650 MHz at 0.8 V. The host manages workload dispatch through 
-CSR writes, while a DMA engine handles bulk transfers between external memory and the on-chip SPM. The 
-SPM consists of 32 banks totalling 128 kB, accessed by 16 Narrow Data Streamers (8 readers, 8 writers) 
-at a granularity of 64 bits. Each tile provides three functional units- an ALU, a MAC, and a LUT, where 
-both the ALU and MAC are vectorisable and support 8-, 16-, and 32-bit fixed-point operations. Each data 
-streamer is configured independently through a dedicated Address Generation Unit (AGU) that computes 
-addresses via an 8-dimensional affine formula of the form $\text{address} = \text{bias} + \sum_{i=0}^{7} 
-\text{index}[i] \times \text{t\_stride}[i]$, where each dimension iterates up to its configured bound, 
-enabling compact description of multi-dimensional access patterns without software overhead.
-
 \section{GPU Characterization}
+\label{sec:gpu}
 \subsection{Profiling Setup}
-The NVSA workload is profiled on an NVIDIA GeForce RTX 4050 Laptop GPU with 6 GB of memory. Two complementary 
-tools are employed: the PyTorch profiler for operation-level runtime breakdown, and NVIDIA Nsight for 
-roofline analysis. Per-operation runtime is measured for a single RPM problem, providing a detailed view 
-of individual kernel execution times and call counts.
+The NVSA workload is profiled on an NVIDIA RTX 4050 Laptop GPU (6\,GB) using the PyTorch profiler
+for operation-level runtime and NVIDIA Nsight for roofline analysis, measured over a single RPM
+problem to expose per-kernel execution times and call counts.
 
 \subsection{End-to-End Analysis}
-The end-to-end runtime. FIgure~\ref{fig:nvsa_runtime} breakdown confirms that the VSA backend is the dominant 
-cost centre: out of a total inference time of 152.13 ms, it accounts for 123.89 ms, corresponding to 
-81.4\% of total runtime. ResNet-18, while also appearing in the memory-bounded region of the roofline 
-plot. Figure~\ref{fig:roofline} due to the small effective batch size of 16 panels per RPM problem, 
-contributes only a minor fraction of the overall cost. The roofline analysis 
-further shows that VSA backend kernels are positioned well below the memory bandwidth roof, with arithmetic 
-intensity below 1 FLOP/Byte, confirming that the symbolic component is not only the slowest but also the 
-most memory-bounded part of the pipeline. This is consistent with the profiling study of Wan et al. 
-\cite{wan24:_towards_efficient_neuro_symbolic_ai}, 
-which reports a symbolic fraction of 92.1\% on an RTX 2080Ti; the slightly lower fraction observed here 
-is attributable to differences in GPU generation and CUDA libraries.
+The runtime breakdown, Figure~\ref{fig:nvsa_runtime}, confirms the VSA backend as the dominant cost
+centre: 123.89\,ms of a 152.13\,ms total inference, i.e.\ 81.4\%. ResNet-18, despite also lying in
+the memory-bound region of the roofline (Figure~\ref{fig:roofline}) owing to the small 16-panel
+effective batch, contributes only marginally. The roofline places the VSA backend kernels well
+below the bandwidth roof at arithmetic intensity under 1\,FLOP/Byte, marking the symbolic component
+as both the slowest and the most memory-bound stage.
 
 \begin{figure}[h]
   \centering
@@ -265,30 +189,20 @@ is attributable to differences in GPU generation and CUDA libraries.
 \end{figure}
 
 \subsection{Kernel Level Analysis}
-Table \ref{tab:kernel_metrics} reveals a clear divide between the neural and symbolic kernels. The 
-ResNet-18 frontend is dominated by Conv2D and Linear, both of which exhibit high arithmetic intensity 
-and high data reuse, giving the GPU ample opportunity to amortise memory traffic over useful computation. 
-The remaining neural operations are individually memory-bound due to their low arithmetic intensity, yet 
-remain GPU-friendly because they are embarrassingly parallel and access memory sequentially, allowing the 
-hardware to fully pipeline their memory fetches. 
+Table~\ref{tab:kernel_metrics} splits the two regimes. The ResNet-18 frontend's Conv2D and Linear
+combine high arithmetic intensity with high reuse, letting the GPU amortise memory traffic; its
+remaining ops are memory-bound but GPU-friendly, being embarrassingly parallel with sequential
+access that fully pipelines their fetches.
 
-Three symbolic kernels collectively dominate backend 
-execution: cosine similarity (35.36 ms across 168 calls), circular convolution (31.40 ms across 83 calls), 
-and circular correlation (27.67 ms across 94 calls). Together they account for 94.43 ms, approximately 
-76\% of the total measured backend time of 123.89\,ms. All three combine very low arithmetic intensity 
-with little to no data reuse and reduced data parallelism, leaving the GPU with no mechanism to hide 
-memory latency. Cosine similarity accumulates a dot product over vectors of length d = 1024, introducing 
-a loop-carried dependency on the accumulator that caps exploitable parallelism, while its 168 independent 
-calls each operate on a distinct pair of vectors, reducing the L1 cache hit rate and forcing repeated DRAM 
-accesses. Circular convolution and correlation compound this with irregular, modulo-indexed memory access 
-patterns that break spatial locality and prevent effective prefetching, while the cyclic shift structure 
-further constrains the number of truly independent operations per call. This is corroborated by 
-\cite{wan25:_cogsys}, which reports low L1 and L2 cache throughput alongside low cache hit rates for the 
-same class of kernels. In contrast, the remaining symbolic kernels are either embarrassingly parallel 
-elementwise operations or small matrix multiplications with reusable weights; their low runtimes confirm 
-that low arithmetic intensity alone is insufficient to produce a bottleneck when parallelism and access 
-regularity are preserved. These three operations are therefore the direct targets for the CGRA mapping 
-work that follows.
+Three symbolic kernels, cosine similarity, circular convolution, and circular
+correlation, dominate the backend, together 94.43\,ms (${\sim}76\%$ of the 123.89\,ms backend
+time), all combining very low arithmetic intensity with little reuse and reduced parallelism so the
+GPU cannot hide memory latency. Cosine similarity's dot product over $d=1024$ carries a
+loop-carried accumulator dependency that caps parallelism, while its 168 independent vector-pair
+calls erode the L1 hit rate and force repeated DRAM access. The circular kernels add irregular,
+modulo-indexed access that breaks spatial locality and defeats prefetching, the cyclic shift
+further limiting independent work per call, corroborated by~\cite{wan25:_cogsys}, which reports
+low L1/L2 throughput and hit rates for this class.
 
 \begin{table}[ht]
 \centering
@@ -296,9 +210,9 @@ work that follows.
 \renewcommand{\arraystretch}{1.25}
 \footnotesize
 \begin{tabular}{@{} l
-                    >{\raggedright}p{2.0cm}
-                    >{\raggedright}p{2.2cm}
-                    >{\raggedright}p{2.2cm}
+                    >{\raggedright}p{1.5cm}
+                    >{\raggedright}p{1.2cm}
+                    >{\raggedright}p{1.2cm}
                     r
                     r @{}}
 \toprule
@@ -326,28 +240,23 @@ Vector sum                                       & Very low & None    & High    
 \label{tab:kernel_metrics}
 \end{table}
 
-\section{Cosine similarity}
+\section{Cosine Similarity}
 \label{sec:cosine}
-The NVSA backend uses binary sparse block code vectors $x \in \{0,1\}^{d}$,
-partitioned into $\kappa$ independent blocks each containing exactly one
-non-zero element. The squared Euclidean norm of any such vector is therefore
+The NVSA backend uses binary sparse block-code vectors $x \in \{0,1\}^{d}$, partitioned into
+$\kappa$ blocks each with exactly one non-zero element, so the squared Euclidean norm is constant
+for every valid code vector,
 \begin{equation}
     \|x\|^{2} = \sum_{j=1}^{d} x_{j}^{2} = \kappa,
     \label{eq:norm}
 \end{equation}
-a result that holds for every valid code vector regardless of which element
-within each block is active. The binding operation (block-wise circular
-convolution) preserves the one-hot-per-block constraint by construction, so the
-norm is invariant under binding and all vectors appearing as arguments to the
-cosine similarity kernel satisfy~\eqref{eq:norm}. Substituting into the standard
-cosine similarity,
+regardless of which element is active within each block. Substituting into the standard cosine similarity,
 \begin{equation}
     \mathrm{sim}(x,y) = \frac{x \cdot y}{\|x\| \cdot \|y\|}
     = \frac{x \cdot y}{\sqrt{\kappa}\cdot\sqrt{\kappa}}
     = \frac{x \cdot y}{\kappa},
     \label{eq:cossim}
 \end{equation}
-the two norm computations collapse to a single division by the constant $\kappa$.
+collapses both norms to a single division by the constant $\kappa$.
 
 \begin{figure}[t]
     \centering
@@ -363,99 +272,70 @@ the two norm computations collapse to a single division by the constant $\kappa$
     \label{fig:cosine_similairty_mapping_algorithm}
 \end{figure}
 
-\subsection{Baseline Mapping}
+\subsection{CGRA Mapping}
 \label{subsec:cosine-baseline}
+Shown in Figure~\ref{fig:cosine_similairty_mapping_algorithm}, the kernel reduces to a
+multiply-accumulate into a scalar accumulator $C$, normalised and written back once all $L$
+elements are consumed. As this naive form exposes little parallelism for a spatio-temporal fabric,
+successive iterations are unrolled for spatial mapping.
 
-Shown in figure \ref{fig:cosine_similairty_mapping_algorithm} The kernel reduces to a 
-multiply-accumulate into a scalar accumulator $C$,
-normalised and written back after all $L$ elements have been consumed. As this 
-naive formulation exposes very little parallelism to fill a spatio-temporal fabric, 
-the successive iterations are unrolled to allow for spatial mapping.
+The baseline mapping, Figure~\ref{fig:cosine_similarity_mapping}, runs in five stages, 
+\emph{Clear} zeros the accumulator, \emph{PreFill} loads all active PEs (8~cycles) and \emph{Compute}
+evaluates the dot product over successive batches (3~cycles), \emph{PreFill} and \emph{Compute} 
+are launched in a loop while the per-launch \emph{Accumulate}, \emph{Flush}, stages reduce the 
+partials and normalise.
 
-The baseline mapping, shown in figure \ref{fig:cosine_similarity_mapping} is 
-realised in five stages, of which the first two execute
-inside the hardware loop: \emph{PreFill} loads data into all active PEs
-(8~cycles), \emph{Compute} evaluates the dot product over successive batches
-(3~cycles), and the per-launch \emph{Accumulate}, \emph{Flush}, and \emph{Clear}
-stages reduce the partial results, apply normalisation, and zero the accumulator
-to enable repeated launches. Since the target CGRA does not support a native division
-operation, owing to the significant hardware overhead of a restoring divider,
-normalisation is implemented as a multiplication by the precomputed reciprocal
-$1/\kappa$.
+The footprint is set entirely by the input size: the linear fetch touches each element once, so
+beyond a single contiguous copy of each vector no buffering is needed, giving $8L$ bytes, the
+irreducible minimum, since both vectors must stay resident in the SPM for the kernel's duration.
 
-The memory footprint is determined entirely by the input vector size. Since the
-fetch pattern is linear and each element is accessed exactly once, no buffering
-is required beyond a single contiguous copy of each input vector, giving a total
-of $8L$ bytes, the irreducible minimum, as both input vectors must be resident
-in the SPM for the duration of the kernel.
-
-The total execution latency grows linearly with $L$, with a slope determined by
-the 11-cycle batch period of the inner loop (8~cycles prefill, 3~cycles
-multiply-accumulate). The loop-carried dependency on the partial sum $C$ imposes
-a RecMII of 3~cycles, but the achieved II is 11~cycles because the PreFill and
-Compute stages execute within the same loop, leaving the functional units idle
-for 8 out of every 11~cycles; the ResMII is 1~cycle. Consequently, both compute
-utilisation and memory bandwidth utilisation converge to an asymptotic ceiling
-of 20\%, with the 80\% idle fraction attributable entirely to the prefill
-overhead.
+Latency grows linearly with $L$ at the 11-cycle batch period of the inner loop (8~cycles prefill,
+3~cycles MAC). The loop-carried dependency on $C$ sets a RecMII of 3~cycles, but the achieved II is
+11 because PreFill and Compute share the loop, idling the functional units 8 of every 11~cycles
+(ResMII is 1~cycle). Both compute and memory-bandwidth utilisation thus cap at an asymptotic 
+18.18\% amd 36.36\%.
 
 \subsection{Mul-Add Tree Reformulation}
 \label{subsec:cosine-muladd}
+The 11-cycle II is the sole cause of the low utilisation, and breaking it requires breaking the
+loop-carried dependency. Decomposing the MAC into separate multiply and add steps inserts pipeline
+stages between accumulations: independent multiplications issue in parallel each cycle,
+Figure~\ref{fig:cosine_similairty_mapping_algorithm}, their products reduce through a pipelined
+adder tree, and the partial sum accumulates into a running total, breaking the dependency chain
+and bringing the achieved II down to the ResMII of 1~cycle.
 
-The 11-cycle initiation interval (II) is the single underlying cause of the low
-utilisation. To break this large II, the loop carried dependency has to be broken, 
-one way to achieve this is to decomposed the MAC operation into
-separate multiply and addition steps, introducing additional pipeline stages
-between successive accumulations. This way, independent multiplications are 
-issued in parallel each cycle, figure \ref{fig:cosine_similairty_mapping_algorithm}, 
-their partial products reduced through a pipelined adder
-tree, and the resulting partial sum accumulated into a running total, breaking the 
-loop-carried dependency chain and bringing the achieved II to the ResMII of 1~cycle.
-
-The mul-add tree maps directly onto the $4\times4$ CGRA tile array
-(Fig.~\ref{fig:cosine_similarity_mapping}). The four multiplication tiles are 
-each fed by a dedicated reader data streamer, with pairs of 32-bit coefficients 
-from $A$ and $B$ packed into 64-bit words to exploit the full memory interface 
-width. Partial sums propagate eastward through the adder tree until the final 
-accumulated result reaches the corner tile, where the normalisation multiply is applied
-before forwarding to the writer.
+The tree maps directly onto the $4\times4$ array (Fig.~\ref{fig:cosine_similarity_mapping}): four
+vectorised multiplication tiles, feed an adder tree whose partial sums
+propagate eastward to the corner tile, where the normalisation multiply is applied before the
+writer.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\linewidth]{figures/cosine_baseline_vs_improved.pdf}
+    \includegraphics[width=0.9\linewidth]{figures/kernel_latency_ctpct.pdf}
     \caption{Latency comparison between baseline and improved cosine similarity
-             mappings across vector lengths.}
+             mappings across vector lengths(Left axis). Configuration time as a 
+             percentage of total execution time, comparing chain lengths of 1, 2, 4 and 8 vectors(Right axis).}
     \label{fig:cosine_baseline_vs_improved}
 \end{figure}
 
-This reformulation eliminates the prefill overhead entirely, reducing the slope
-of the latency-versus-$L$ curve by $2.5\times$ relative to the baseline. At the
-operating dimension of $\ell = 1024$, the improved mapping achieves a latency
-reduction of approximately $2.46\times$, figure \ref{fig:cosine_baseline_vs_improved} 
-already within 4\% of the asymptotic
-limit of $2.5\times$. Of the 16 PEs, 8 perform useful arithmetic (4
-multiplication and 4 addition tiles), so compute utilisation converges to
-50\%---a structural ceiling, since with 8 readers saturating the memory
-interface no additional arithmetic tiles can be fed. All eight reader data
-streamers remain active throughout the compute phase, bringing memory bandwidth
-utilisation to 100\% and confirming that the improved mapping is
-memory-bandwidth-bound, the correct operating point for a kernel of this
-arithmetic intensity. These represent $2.5\times$ and $5\times$ improvements over
-the baseline, respectively.
+Eliminating the prefill entirely cuts the latency-vs-$L$ slope by $2.75\times$; at $L = 1024$ the
+improved mapping reaches a $2.65\times$ latency reduction,
+Figure~\ref{fig:cosine_baseline_vs_improved}. Of the 16
+PEs, 8 do useful arithmetic (4 multiply, 4 add), so compute utilisation converges to 50\%, a
+structural ceiling, since 8 readers already saturate the memory interface and no further tiles can
+be fed. All eight readers stay active through the compute phase, taking memory-bandwidth
+utilisation to 100\% and confirming the mapping is memory-bandwidth-bound, the correct operating
+point at this arithmetic intensity. These are $2.75\times$ gains over the baseline.
 
 \subsection{Kernel Chaining}
 \label{subsec:cosine-chaining}
-
-A practical concern for CGRA-based acceleration is the overhead of kernel
-configuration, which accounts for approximately 89\% of total CGRA time at
-$\ell = 1024$ for this kernel. To mitigate this, the kernel supports
-\emph{kernel chaining}: the ability to process multiple independent vector pairs
-within a single configuration session without reconfiguration between
-invocations, figure \ref{fig:sim_launch_chaining}. Consecutive vector pairs placed 
-at contiguous SPM addresses are processed by incrementing the data streamer address 
-using a higher-dimensional AGU stride, allowing the CGRA to transition between 
-inputs autonomously. Chaining 5 vectors reduces the configuration time share 
-from approximately 89\% to 62\% at $L = 1024$ (Fig.~\ref{fig:chaining}).
+Configuration overhead dominates CGRA time, about 89\% at $L = 1024$ for this kernel.
+\emph{Kernel chaining} mitigates it by processing multiple independent vector pairs in one
+configuration session without reconfiguring between invocations,
+Figure~\ref{fig:sim_launch_chaining}: pairs placed at contiguous SPM addresses are reached by
+incrementing the streamer address through a higher-dimensional AGU stride, letting the CGRA advance
+between inputs autonomously. Chaining 8 vectors cuts the configuration share from ${\sim}80\%$ to
+49\% at $L = 1024$ (Fig.~\ref{fig:cosine_baseline_vs_improved}).
 
 \begin{figure}[h]
     \centering
@@ -465,121 +345,146 @@ from approximately 89\% to 62\% at $L = 1024$ (Fig.~\ref{fig:chaining}).
     \label{fig:sim_launch_chaining}
 \end{figure}
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/chaining_cfg_pct.pdf}
-    \caption{Configuration time as a percentage of total execution time for the
-    cosine similarity kernel, comparing chain lengths of 1, 2, and 5 vectors
-    across vector lengths.}
-    \label{fig:chaining}
-\end{figure}
-
 \section{Circular Kernels}
 \label{sec:circular}
-
-Circular convolution takes two vectors $A, B \in \mathbb{R}^{(k,l)}$ and produces
-an output $C \in \mathbb{R}^{(k,l)}$, operating independently on each of the $k$
-blocks. Within each block, the operation computes a sliding dot product between
-the input and a circularly shifted version of the filter, figure 
-\ref{fig:circ_kernel_formulation} : one vector is flipped
-and shifted by one position to achieve element-wise alignment, and the result is
-accumulated across the filter length for each output position. Circular
-correlation takes the same input shapes but omits the flip. The two operations
-therefore differ only in the direction of circulation, convolution circulates
-values in one direction, correlation in the reverse.
+Circular convolution takes two vectors $A, B \in \mathbb{R}^{(k,l)}$ and produces $C \in
+\mathbb{R}^{(k,l)}$, operating independently on each of the $k$ blocks. Within a block it computes
+a sliding dot product between a flipped and circularly shifted vector with a stationary vector, 
+Figure~\ref{fig:circ_kernel_formulation}. Circular correlation shares the input shapes but omits 
+the flip, so the two differ only in the direction of circulation - convolution forward, correlation 
+reverse.
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=\columnwidth]{figures/circ_kernel_formulation.drawio.png}
+    \includegraphics[width=0.8\columnwidth]{figures/circ_kernel_formulation.pdf}
     \caption{Example computations for circular correlation and convolution.}
     \label{fig:circ_kernel_formulation}
 \end{figure}
 
 \subsection{Reformulation as a Vector-to-Matrix Product}
 \label{subsec:circ-reformulation}
-
-As both the operations share the same two-loop structure they 
-can be reformulated as a vector-to-matrix
-product,
+Sharing the same two-loop structure, both operations reformulate as a vector-to-matrix product,
 \begin{equation}
     \mathbf{C} = \mathbf{A} \cdot \mathbf{B}_{\mathrm{circ}},
     \label{eq:circulant}
 \end{equation}
-where $\mathbf{B}_{\mathrm{circ}} \in \mathbb{R}^{L \times L}$ is the circulant
-matrix of $B$.
-
+where $\mathbf{B}_{\mathrm{circ}} \in \mathbb{R}^{L \times L}$ is the circulant matrix of $B$, 
+moves downward for correlation~\eqref{eq:circ_corr}, upward 
+for convolution~\eqref{eq:circ_conv}.
 \[
 \text{Circular correlation}
 \]
 \begin{equation}
 \label{eq:circ_corr}
 \begin{pmatrix}
-B_0     & B_{L-1} & B_{L-2} & B_{L-3} & \cdots & B_2 & B_1 \\
-B_1     & B_0     & B_{L-1} & B_{L-2} & \cdots & B_3 & B_2 \\
-B_2     & B_1     & B_0     & B_{L-1} & \cdots & B_4 & B_3 \\
-B_3     & B_2     & B_1     & B_0     & \cdots & B_5 & B_4 \\
-\vdots  & \vdots  & \vdots  & \vdots  & \ddots & \vdots & \vdots \\
-B_{L-1} & B_{L-2} & B_{L-3} & B_{L-4} & \cdots & B_2 & B_0
+\color{red}{B_0}     & B_{L-1} & B_{L-2} & B_{L-3} & \cdots & B_2 & B_1 \\
+\color{red}{B_1}     & B_0     & B_{L-1} & B_{L-2} & \cdots & B_3 & B_2 \\
+\color{red}{B_2}     & B_1     & B_0     & B_{L-1} & \cdots & B_4 & B_3 \\
+\color{red}{B_3}     & B_2     & B_1     & B_0     & \cdots & B_5 & B_4 \\
+\color{red}{\vdots} & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+\color{red}{B_{L-1}} & B_{L-2} & B_{L-3} & B_{L-4} & \cdots & B_2 & B_0
 \end{pmatrix}
 \end{equation}
-
 \[
 \text{Circular convolution}
 \]
 \begin{equation}
 \label{eq:circ_conv}
 \begin{pmatrix}
-B_0     & B_1     & B_2     & B_3     & \cdots & B_{L-2} & B_{L-1} \\
-B_{L-1} & B_0     & B_1     & B_2     & \cdots & B_{L-3} & B_{L-2} \\
-B_{L-2} & B_{L-1} & B_0     & B_1     & \cdots & B_{L-4} & B_{L-3} \\
-B_{L-3} & B_{L-2} & B_{L-1} & B_0     & \cdots & B_{L-5} & B_{L-4} \\
-\vdots  & \vdots  & \vdots  & \vdots  & \ddots & \vdots  & \vdots  \\
-B_1     & B_2     & B_3     & B_4     & \cdots & B_{L-1} & B_0
+\color{red}{B_0}     & B_1     & B_2     & B_3     & \cdots & B_{L-2} & B_{L-1} \\
+\color{red}{B_{L-1}} & B_0     & B_1     & B_2     & \cdots & B_{L-3} & B_{L-2} \\
+\color{red}{B_{L-2}} & B_{L-1} & B_0     & B_1     & \cdots & B_{L-4} & B_{L-3} \\
+\color{red}{B_{L-3}} & B_{L-2} & B_{L-1} & B_0     & \cdots & B_{L-5} & B_{L-4} \\
+\color{red}{\vdots} & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots  \\
+\color{red}{B_1}     & B_2     & B_3     & B_4     & \cdots & B_{L-1} & B_0
 \end{pmatrix}
 \end{equation}
+Each output $C[i]$ is the dot product of $A$ with the $i$-th column of $\mathbf{B}_{\mathrm{circ}}$, 
+exposing the regular multiply-accumulate structure suited to CGRA mapping. Both share the same tile and
+streamer configuration; only the streamed column ordering differs, handled entirely through DMA copy to SPM 
+without reconfiguring the PEs. The reformulation was verified in Python against the original NVSA
+binding/unbinding across block sizes and vector dimensions, confirming numerical equivalence.
 
-The only structural difference between correlation and convolution is the shift 
-direction of successive columns---downward for correlation equation \ref{eq:circ_corr}, 
-upward for convolution equation \ref{eq:circ_conv}. Each
-output element $C[i]$ is the dot product of $A$ with the $i$-th column of
-$\mathbf{B}_{\mathrm{circ}}$, exposing the regular multiply-accumulate structure
-required for efficient CGRA mapping. Both operations share exactly the same tile
-configuration and data streamer structure; the only distinction is the column
-ordering streamed into the array, managed entirely through DMA configuration
-without any reconfiguration of the processing elements. The reformulation was
-verified in Python against the original NVSA binding and unbinding
-implementations across a range of block sizes and vector dimensions, confirming
-numerical equivalence.
-
-\subsection{Baseline Mapping}
+\subsection{CGRA Mapping - Software}
 \label{subsec:circ-baseline}
-
-The vector-matrix structure of~\eqref{eq:circulant} maps naturally onto a
-systolic execution model, illustrated in figure \ref{fig:circ_kernel_mapping}. 
+The structure of~\eqref{eq:circulant} maps naturally onto a systolic model,
+Figure~\ref{fig:circ_kernel_mapping}.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figures/circ_kernel_mapping.png}
-    \caption{Systolic mapping example of 2$\times$2 CGRA and further extended on 
+    \caption{Systolic mapping example of 2$\times$2 CGRA and further extended on
     4$\times$4 CGRA.}
     \label{fig:circ_kernel_mapping}
 \end{figure}
 
-Since the $4\times4$ array contains 16 processing
-elements arranged in four columns, each launch computes 16 output coefficients
-in parallel, one per processing element; a vector of length $L$ therefore
-requires $N = L/16$ sequential launches. Each launch is structured into three
-phases. In the \emph{compute phase}, the relevant columns of
-$\mathbf{B}_{\mathrm{circ}}$ and vector $A$ are streamed into the readers and
-propagated through the array, figure \ref{fig:circ_kernel_mapping}; vectorised 
-32 bit DOT product is computed per cycle. In the \emph{flush phase}, the partial
-sums accumulated within each tile are forwarded eastward to the writers, 
-figure \ref{fig:circ_kernel_mapping}. In the \emph{prepare phase}, the output 
-FIFOs are cleared for the next launch.
+With 16 PEs in four columns, each launch computes 16 output coefficients in parallel, one per PE,
+so a length-$L$ vector needs $N = L/16$ sequential launches. Each launch has three phases: a
+\emph{prepare} phase clears the output
+FIFOs for the launch, \emph{compute} phase streams the relevant $\mathbf{B}_{\mathrm{circ}}$ columns 
+and $A$ into the readers and through the array, one vectorised 32-bit DOT per cycle followed by 2 NOPs 
+to allow the accumulator queue to be ready with the output; a 
+\emph{flush} phase forwards the per-tile outputs eastward to the writers 
+(all in Fig.~\ref{fig:circ_kernel_mapping}).
 
-\subsubsection{Data Streamer Fetch Pattern}
-The primary implementation challenge lies in generating the fetch pattern
-required by the circulant matrix mapping, figure \ref{fig:circ_kernel_expected_memory}.
+This baseline mapping achieves an initiation interval (II) of 5 arising from the dot product operation 
+latency of 3 cycles, $RecMII = 3$, along with 2 additional cycles for proper data routing. This is higher 
+than the $ResMII = 1$ bounding compute utilisation to 20\%.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/baseline_cgra_only.png}
+    \caption{Latency for baseline circular kernel mapping.}
+    \label{fig:baseline_cgra_only}
+\end{figure}
+
+Also the latency numbers shows a substantial on-chip-to-host latency gap, 
+Figure~\ref{fig:baseline_cgra_only}, which stems from
+data-streamer reconfiguration between launches. 
+
+\subsubsection{Improved scheduling}
+The data streamer relaunch is required as the 16 coefficients per launch are written in a
+column-interleaved order that is not monotonically increasing, Figure~\ref{fig:circ_kernel_mapping},
+forcing the writer base address to decrease, a negative jump that the linear AGU cannot make and hence needs 
+reconfiguration. By reversing the launch order so block $C[L-16 \ldots L-1]$ is computed first makes 
+the writer address increase monotonically, removing the need of reconfiguration.
+
+\subsubsection{Coefficient Stationing}
+The limiting II factor of $\mathrm{RecMII} = 3$ is local to one coefficient $C[i]$: a new DOT cannot enter the same
+accumulator until the previous completes, idling the unit two of three cycles. Since $A$ is shared
+across all coefficients in a launch, this idle slot is filled by holding each $A_i$ stationary one
+extra cycle and feeding a second $B$ column during the gap. Two consecutive blocks of 16
+coefficients are thus computed per launch by interleaving two $B$ column sets,
+Figure~\ref{fig:circular_kernel_a_stationary}, the streamers alternating cycle-by-cycle between
+them. This also solves the requirement of additional cycles for data routing as the MAC unit is fully pipelined and 
+the consecutive dot product writes to the same FIFO avoiding dummy instructions. The compute stage runs 
+$L/2$ inner iterations over both blocks, the flush stage runs twice
+(8~cycles) to drain both sets, and prepare is unchanged, halving launches from $L/16$ to $L/32$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/circular_kernel_a_stationary.png}
+    \caption{Example scenario for interleaved execution.}
+    \label{fig:circular_kernel_a_stationary}
+\end{figure}
+
+\subsubsection{Improvements}
+With A stationing the launches halve from $L/16$ to $L/32$ and the effective II drops to
+$\tfrac{3}{2}$ cycles per vector (two DOTs every three cycles), giving ${\sim}3.0\times$ lower
+latency at $L = 1024$, Fig.~\ref{fig:time_baseline_vs_improved_650MHz}. Raising compute 
+utilisation to an asymptotic 66.7\%, more than double the baseline.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/time_baseline_vs_improved_650MHz.png}
+    \caption{Baseline vs.\ improved circular kernel mapping: execution time per call 
+    as a function of vector length $L$.}
+    \label{fig:time_baseline_vs_improved_650MHz}
+\end{figure}
+
+\subsection{CGRA Mapping - Memory}
+The main implementation challenge is generating the circulant fetch pattern,
+Figure~\ref{fig:circ_kernel_expected_memory}.
 
 \begin{figure}[t]
     \centering
@@ -588,21 +493,17 @@ required by the circulant matrix mapping, figure \ref{fig:circ_kernel_expected_m
     \label{fig:circ_kernel_expected_memory}
 \end{figure}
 
-Two structural requirements emerge:
-the address sequence for each reader must wrap circularly at the $B_{L-1} \to
-B_0$ boundary, figure \ref{fig:circ_kernel_AGU_limitation}, and zero-padding 
-elements must be inserted at specific positions 
-within the sequence to stagger data arrival across the tile rows, figure 
-\ref{fig:circ_kernel_mapping}. The baseline work around for this solution 
-is to pre-compute and store all required
-shifted and padded vector variants in SPM prior to execution, 
-figure \ref{fig:circular_kernel_memory_solution}, at the cost of a
-quadratic memory footprint in $L$.
+Two requirements emerge: circular wrapping at the $B_{L-1} \to
+B_0$ boundary, Figure~\ref{fig:circ_kernel_AGU_limitation}, and zero-padding at
+specific positions, Figure~\ref{fig:circ_kernel_mapping}. A trivial workaround pre-computes 
+and stores all shifted and padded vector variants in SPM
+before execution, Figure~\ref{fig:circular_kernel_memory_solution}, at the cost of a quadratic
+memory footprint in $L$.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figures/circ_kernel_AGU_limitation.png}
-    \caption{Expected memory read for circular correlation.}
+    \caption{Memory layout for circular kernels.}
     \label{fig:circ_kernel_AGU_limitation}
 \end{figure}
 
@@ -613,371 +514,289 @@ quadratic memory footprint in $L$.
     \label{fig:circular_kernel_memory_solution}
 \end{figure}
 
-\subsubsection{Analysis}
-The pre-shifted layout drives an $\mathcal{O}(L^{2})$ growth in the $B$
-footprint, constraining the maximum supported vector length to $L = 336$ within
-the 128\,kB SPM. Since the NVSA backend operates at $L = 1024$, the baseline
-mapping is insufficient for the target workload at full vector length, making
-SPM consumption a primary target for improvement.
-
-The total execution latency grows quadratically with $L$, as each of the $L/16$
-launches incurs a compute phase whose length also scales with $L$, figure \ref{fig:baseline_cgra_only}. 
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/baseline_cgra_only.png}
-    \caption{Latency for baseline circular kernel mapping.}
-    \label{fig:baseline_cgra_only}
-\end{figure}
-
-A substantial
-gap exists between on-chip and host-side latency, figure \ref{fig:baseline_cgra_only}, 
-attributable to data streamer
-reconfiguration overhead between launches: the 16 output coefficients produced
-per launch are written in a column-interleaved order that does not correspond to
-a monotonically increasing address sequence, figure \ref{fig:circ_kernel_mapping}, 
-requiring the writer base address
-to decrease between launches---a negative jump the linear AGU does not support.
-This overhead is eliminated by a scheduling optimisation: reversing the launch
-order so that block $C[L-16 \ldots L-1]$ is computed first causes the writer
-address to increase monotonically, allowing a single DS configuration before
-execution begins, while the tile configuration and $A$ remain unchanged.
-
-The initiation interval of the inner loop governs the rate at which new DOT
-operations can be issued. The loop-carried dependency on the partial sum $C[i]$
-imposes a $\mathrm{RecMII} = 3$ cycles, which is also the achieved II; the flush
-(4~cycles), prepare (1~cycle), and relaunch (5~cycles) overheads are already at
-their minimum. This RecMII directly bounds both compute and memory bandwidth
-utilisation to an asymptotic ceiling of 33.33\%, sharing the same root cause: a
-new DOT operation is initiated only every 3~cycles, leaving the functional units
-and SPM banks idle for two out of every three cycles.
-
-\subsection{Improvements}
-\label{subsec:circ-improvements}
-
-The analysis identifies two independent root causes. The first is the linear AGU
-constraint, which drives the $\mathcal{O}(L^{2})$ growth in SPM consumption
-independently of the execution schedule. The second is the
-$\mathrm{RecMII} = 3$ cycles imposed by the loop-carried dependency on $C[i]$,
-which bounds both utilisation metrics to 33.33\%. These are addressed in turn.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/circular_kernel_a_stationary.png}
-    \caption{Example scenario for interleaved execution.}
-    \label{fig:circular_kernel_a_stationary}
-\end{figure}
-
-\subsubsection{Coefficient Stationing}
-The $\mathrm{RecMII} = 3$ constraint is local to a single output coefficient
-$C[i]$: a new DOT cannot be issued into the same accumulator until the preceding
-one completes, leaving the functional unit idle for two out of every three
-cycles. However, since $A$ is identical for all output coefficients within a
-launch, this idle time can be exploited by holding each $A_i$ coefficient
-stationary for one additional cycle and feeding a second $B$ column during the
-gap. Rather than computing 16 output coefficients per launch, two consecutive
-blocks of 16 coefficients are computed within the same launch by interleaving
-two $B$ column sets, as shown in Figure~\ref{alg:circular_kernel_a_stationary}. The data
-streamers alternate cycle-by-cycle between the two column sets, effectively
-filling the RecMII idle slot with useful work. The compute stage therefore
-processes $L/2$ inner iterations covering both blocks simultaneously, the flush
-stage runs twice (8~cycles) to drain both sets, and the prepare stage remains
-unchanged. The number of launches is thereby halved from $L/16$ to $L/32$.
+This pre-shifted layout drives $\mathcal{O}(L^{2})$ growth in the $B$ footprint, capping the
+supported length at $L = 336$ within the 128\,kB SPM, insufficient for the NVSA backend's
+$L = 1024$.
 
 \subsubsection{Hardware Extensions}
-The linear AGU constraint requires targeted extensions to the data streamer.
-Three access-pattern requirements cannot be met by the existing linear AGU, each
-addressed by a dedicated mechanism.
+The linear AGU constraint requires targeted data-streamer extensions.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/hw_improvement.pdf}
+    \caption{Improved data streamer architecture.}
+    \label{fig:hw_improvement}
+\end{figure}
 
 \paragraph{Modular addressing}
-Circular wrap-around is introduced by replacing the linear accumulation in the
-AGU dimension with a modular accumulation, figure \ref{fig:circ_kernel_expected_memory},
+Circular wrap-around replaces the AGU dimension's linear accumulation with a modular one,
+Figure~\ref{fig:circ_kernel_AGU_limitation},
 \begin{equation}
     \mathrm{address} = \mathrm{bias} + \mathrm{mod}\!\left(\mathrm{offset} +
     \sum_{i=0}^{7} \mathrm{index}[i]\times \mathrm{t\_stride}[i],\; M\right),
     \label{eq:modaddr}
 \end{equation}
-where $M$ is a globally configured modular bound, set to zero to revert to
-linear behaviour. Each reader begins at a column-specific offset into $B$ and
-wraps seamlessly at the $B_{L-1} \to B_0$ boundary without any duplication of
-the vector in memory, directly eliminating the $\mathcal{O}(L^{2})$ footprint.
-Circular convolution requires the columns to be traversed in the reverse cyclic
-direction; rather than a negative stride, $B$ is reversed once during the DMA
-transfer by configuring the destination address to $\mathrm{dest}[L-1]$ and the
-stride to the two's complement of the element size, after which the modular AGU
-steps forward through the reversed copy. When $M = 2^{n}$, the modulo reduces to
-a single bit-mask, incurring negligible area and no timing penalty; since all
-NVSA backend vector lengths are powers of two ($L = 1024$), this applies without
-loss of generality.
+where $M$ is a globally configured bound ($M=0$ reverts to linear). Each reader starts at a
+column-specific offset into $B$ and wraps at the $B_{L-1} \to B_0$ boundary with no vector
+duplication, directly removing the $\mathcal{O}(L^{2})$ footprint. Convolution's reverse traversal
+is handled by reversing $B$ once during the host DMA to SPM. For $M = 2^{n}$ the modulo is a single
+bit-mask, AGU in Figure~\ref{fig:hw_improvement}, with negligible area and no timing penalty; as
+all NVSA lengths are powers of two ($L = 1024$), this holds without loss of generality.
 
 \paragraph{Zero-padding insertion}
-The second extension supports insertion of zero-valued elements at arbitrary
-positions within a read sequence without issuing memory reads. The per-dimension
-FSM of the AGU is augmented with pre-padding and post-padding states, gated by a
-\texttt{higherActive} signal asserted whenever any higher-indexed dimension is
-still iterating, enabling leading and trailing zeros to be emitted independently
-per dimension. The data requestor is extended to distinguish zero-fetch requests
-from valid memory reads: upon receiving a zero-fetch token, it bypasses the SPM
-and returns a zero word directly. Together with modular addressing, this allows
-the data streamers to generate the full circulant column sequence for $B$ from a
-single stored copy, reducing the SPM footprint from $\mathcal{O}(L^{2})$ to
-$\mathcal{O}(L)$.
+The second extension inserts zero-valued elements at arbitrary positions in a read sequence without
+issuing memory reads. The AGU's per-dimension FSM gains pre- and post-padding states, AGU in
+Figure~\ref{fig:hw_improvement}, gated by a \texttt{higherActive} signal asserted while any
+higher-indexed dimension still iterates, so leading and trailing zeros emit independently per
+dimension. The data requestor distinguishes zero-fetch tokens from valid reads,
+Figure~\ref{fig:hw_improvement} and avoids unnecessary memory traffic.
 
 \paragraph{Odd-even coefficient packing}
-A residual challenge concerns the two readers that require odd-aligned 32-bit
-pairs $(A_1, A_2), (A_3, A_4), \ldots$ from $A$, whereas the 64-bit SPM
-interface naturally delivers even-aligned pairs. A lightweight datapath
-extension resolves this: the data streamer fetches $(A_i, A_{i+1})$ normally and
-forms each output word by concatenating the upper 32 bits of the current fetch
-with the lower 32 bits of the next, producing the required offset packing on the
-fly. This logic introduces no pipeline stages and requires only one extra 64-bit
-transaction per vector to complete the final pair.
+As two readers need odd-aligned 32-bit pairs $(A_1, A_2), (A_3, A_4), \ldots$, 
+figure \ref{fig:circ_kernel_expected_memory} whereas the 64-bit SPM interface delivers 
+even-aligned pairs. A lightweight datapath extension,
+Figure~\ref{fig:hw_improvement}, fetches $(A_i, A_{i+1})$ normally and concatenates the upper 32
+bits of the current fetch with the lower 32 of the next, producing the offset packing on the
+fly.
 
-\subsection{Gains with Improvements}
-\label{subsec:circ-gains}
-
-With the improved AGU generating the full circulant column sequence on the fly,
-the pre-shifted layout of $B$ is no longer required: a single copy of each input
-vector suffices, reducing the footprint from $\mathcal{O}(L^{2})$ to
-$\mathcal{O}(L)$ and removing the constraint that limited the baseline to
-$L \le 336$. As shown in Fig.~\ref{fig:circ-results}, vectors of length up to
-$L = 2048$ now fit comfortably within the 128\,kB SPM, covering the NVSA target
-of $L = 1024$ with substantial headroom.
-
-The number of launches is halved from $L/16$ to $L/32$, and the effective II is
-reduced to $\tfrac{3}{2}$ cycles per vector since two DOT operations are issued
-every three cycles. This delivers approximately $6.5\times$ lower latency at
-$L = 1024$ relative to the baseline. Coefficient stationing inserts a DOT
-operation into $C[j]$ between successive accumulations into $C[i]$, effectively
-halving the observed II from 3 to $\tfrac{3}{2}$ cycles per vector and raising
-compute utilisation to an asymptotic ceiling of 66.7\%, approximately double the
-baseline. The improved AGU eliminates zero-word fetches from the SPM, and
-coefficient stationing doubles the data volume of $B$ processed per launch, so
-bandwidth utilisation approaches 100\% as $L \to \infty$, confirming that the
-improved mapping is memory-bandwidth-bound. It should be noted that these figures
-assume conflict-free SPM access; the 32-bank organisation means that concurrent
-accesses by two or more readers to the same bank will introduce stall cycles,
-reducing the realised bandwidth utilisation below the ideal values reported here.
+\subsubsection{Improvements}
+With the improved AGU generating the circulant columns on the fly, a single copy of each vector 
+suffices, cutting the footprint from
+$\mathcal{O}(L^{2})$ to $\mathcal{O}(L)$ and lifting the baseline's $L \le 336$ limit. Vectors up
+to $L = 2048$ now fit within the 128\,kB SPM, Fig.~\ref{fig:Improved_memory_consumption}, covering
+the NVSA target with headroom. 
+The improved AGU removes zero-word SPM fetches and stationing doubles the $B$ volume per launch, so
+bandwidth utilisation approaches 50\% as $L \to \infty$, confirming the mapping can be further improved.
 
 \begin{figure}[t]
     \centering
-    % \includegraphics[width=\columnwidth]{figures/circ_results.pdf}
-    \caption{Baseline vs.\ improved circular kernel mapping: (a) SPM consumption,
-    (b) execution time per call, and (c) compute and memory bandwidth utilisation
-    as a function of vector length $L$.}
-    \label{fig:circ-results}
+    \includegraphics[width=\columnwidth]{figures/circular_memory_comparison.pdf}
+    \caption{Baseline vs.\ improved circular kernel mapping: SPM consumption 
+     as a function of vector length $L$.}
+    \label{fig:Improved_memory_consumption}
 \end{figure}
 
-\section{Benchmark Setup}
-\label{sec:setup}
+% \section{Benchmark Setup}
+% \label{sec:setup}
 
-\subsection{CGRA Setup}
-\label{subsec:cgra-setup}
+% \subsection{CGRA Setup}
+% \label{subsec:cgra-setup}
 
-The CGRA was synthesised using TSMC 16\,nm FinFET technology with the Synopsys
-Design Compiler and PrimeTime (version 2022.12-SP), targeting 650\,MHz at 0.8\,V
-with auto clock gating insertion enabled for all modules. At this operating
-point the design achieves a peak performance of approximately 83.2\,GOPS for
-32-bit operations and 166.4\,GOPS for 16-bit operations. Kernel profiling is
-performed using the on-chip performance counters present in the accelerator. The
-reported CGRA times include both the one-time configuration overhead, which is
-constant across vector lengths, and the kernel execution time inclusive of
-inter-launch cycles, and are therefore derived from on-chip performance counters
-rather than host-side measurements.
+% The CGRA was synthesised using TSMC 16\,nm FinFET technology with the Synopsys
+% Design Compiler and PrimeTime (version 2022.12-SP), targeting 650\,MHz at 0.8\,V
+% with auto clock gating insertion enabled for all modules. At this operating
+% point the design achieves a peak performance of approximately 83.2\,GOPS for
+% 32-bit operations and 166.4\,GOPS for 16-bit operations. Kernel profiling is
+% performed using the on-chip performance counters present in the accelerator. The
+% reported CGRA times include both the one-time configuration overhead, which is
+% constant across vector lengths, and the kernel execution time inclusive of
+% inter-launch cycles, and are therefore derived from on-chip performance counters
+% rather than host-side measurements.
 
-\subsection{GPU Setup}
-\label{subsec:gpu-setup}
+% \subsection{GPU Setup}
+% \label{subsec:gpu-setup}
 
-As the GPU is a fundamentally different architecture, only latency and energy
-metrics are used for this comparison. The kernels were profiled on the RTX 4050
-Laptop GPU across the same vector lengths used for the CGRA evaluation. GPU power
-consumption was sampled using \texttt{nvidia-smi} with the
-\texttt{-{}-query-gpu=power.draw} flag, polled from a dedicated sampling thread
-running concurrently with kernel execution. Runtimes and power figures represent
-the average over 1000 kernel invocations (100 calls repeated across 10
-independent runs) and reflect the time spent within the GPU kernel itself.
-Consistent with the CGRA methodology, both platforms are timed from the point at
-which inputs are available until the final output is ready, providing a
-consistent basis for comparison across both the circular kernels and the cosine
-similarity kernel.
+% As the GPU is a fundamentally different architecture, only latency and energy
+% metrics are used for this comparison. The kernels were profiled on the RTX 4050
+% Laptop GPU across the same vector lengths used for the CGRA evaluation. GPU power
+% consumption was sampled using \texttt{nvidia-smi} with the
+% \texttt{-{}-query-gpu=power.draw} flag, polled from a dedicated sampling thread
+% running concurrently with kernel execution. Runtimes and power figures represent
+% the average over 1000 kernel invocations (100 calls repeated across 10
+% independent runs) and reflect the time spent within the GPU kernel itself.
+% Consistent with the CGRA methodology, both platforms are timed from the point at
+% which inputs are available until the final output is ready, providing a
+% consistent basis for comparison across both the circular kernels and the cosine
+% similarity kernel.
 
-\subsection{Comparison Platforms}
-\label{subsec:comparison}
+% \subsection{Comparison Platforms}
+% \label{subsec:comparison}
 
-As discussed in Section~\ref{subsec:sota}, neither CogSys nor NSFlow reports
-absolute runtime figures permitting direct numerical comparison. Instead, both
-works define a base per-convolution latency $T$~\cite{cogsys, nsflow} as
-\begin{equation}
-    T = 3M + d - 1,
-    \label{eq:base-latency}
-\end{equation}
-which feeds into one of two mapping schemes depending on the available
-parallelism. Under spatial mapping, a single circular convolution is
-parallelised across $N$ arrays,
-\begin{equation}
-    L_{\mathrm{spatial}} = k \times \left\lceil \frac{d}{N \times M} \right\rceil
-    \times T,
-    \label{eq:spatial}
-\end{equation}
-whereas under temporal mapping, multiple convolutions execute concurrently,
-\begin{equation}
-    L_{\mathrm{temporal}} = \left\lceil \frac{k}{N} \right\rceil \times
-    \left\lceil \frac{d}{M} \right\rceil \times T,
-    \label{eq:temporal}
-\end{equation}
-where $k$ is the number of circular convolutions, $d$ the vector dimension, $N$
-the number of parallel arrays, and $M$ the number of processing elements per
-array. CogSys adopts a scale-out approach in which multiple 32-element arrays
-are interconnected via multiplexers when the required array size exceeds 32
-elements, such that $M$ scales with the configured array size and can reach up
-to 512 when all 16 arrays are joined.
+% \subsection{State-of-the-Art Platforms}
+% \label{subsec:sota}
+% Prior NVSA studies report only per-paper relative speedups, frustrating cross-platform
+% comparison. Wan et al.~\cite{wan24:_towards_efficient_neuro_symbolic_ai} profile NVSA across CPU,
+% GPU, and embedded platforms, finding the symbolic backend consumes 92.1\% of inference time for
+% only 19\% of FLOPs, with ALU utilisation below 5\%, L1 hit rates near 30\%, and DRAM bandwidth
+% near 90\%, confirming severe memory-boundedness. CogSys~\cite{wan25:_cogsys}, a digital ASIC,
+% packs 16{,}384 reconfigurable neuro/symbolic PEs (16 arrays of $32\times32$ at 800\,MHz) into
+% 4\,mm$^2$ at 1.48\,W (TSMC 28\,nm); NSFlow~\cite{yang25:_nsflow} is an end-to-end FPGA dataflow
+% framework on an AMD Alveo U250 (272\,MHz, INT8/INT4).
 
-\paragraph{Datatype alignment}
-CogSys and NSFlow both operate on INT8 data, a choice reported to reduce
-accuracy by only approximately 0.9\%~\cite{cogsys}. To ensure a fair comparison,
-the CGRA mapping is adapted to the same datatype: eight 8-bit coefficients are
-packed into a single 64-bit word in place of the two 32-bit coefficients used in
-the baseline. For the circular kernels, this modifies the baseline latency to
-\begin{equation}
-    \mathrm{Latency}\;(\text{cycles}) =
-    \frac{L}{32}\times\left(\frac{L}{8} + 7\right) + 9,
-    \label{eq:int8-circ}
-\end{equation}
-where the multiplicative factor of 3 in the baseline expression is replaced by 1,
-reflecting the reduced execution latency of a packed INT8 dot product, and the
-$L/2$ term is updated to $L/8$ to account for the increased packing density.
-Similarly, for cosine similarity,
-\begin{equation}
-    \mathrm{Latency}\;(\text{cycles}) =
-    \frac{L}{4\times 8} + 7 + 3 = \frac{L}{32} + 10.
-    \label{eq:int8-cos}
-\end{equation}
+% As discussed in Section~\ref{subsec:sota}, neither CogSys nor NSFlow reports
+% absolute runtime figures permitting direct numerical comparison. Instead, both
+% works define a base per-convolution latency $T$~\cite{cogsys, nsflow} as
+% \begin{equation}
+%     T = 3M + d - 1,
+%     \label{eq:base-latency}
+% \end{equation}
+% which feeds into one of two mapping schemes depending on the available
+% parallelism. Under spatial mapping, a single circular convolution is
+% parallelised across $N$ arrays,
+% \begin{equation}
+%     L_{\mathrm{spatial}} = k \times \left\lceil \frac{d}{N \times M} \right\rceil
+%     \times T,
+%     \label{eq:spatial}
+% \end{equation}
+% whereas under temporal mapping, multiple convolutions execute concurrently,
+% \begin{equation}
+%     L_{\mathrm{temporal}} = \left\lceil \frac{k}{N} \right\rceil \times
+%     \left\lceil \frac{d}{M} \right\rceil \times T,
+%     \label{eq:temporal}
+% \end{equation}
+% where $k$ is the number of circular convolutions, $d$ the vector dimension, $N$
+% the number of parallel arrays, and $M$ the number of processing elements per
+% array. CogSys adopts a scale-out approach in which multiple 32-element arrays
+% are interconnected via multiplexers when the required array size exceeds 32
+% elements, such that $M$ scales with the configured array size and can reach up
+% to 512 when all 16 arrays are joined.
 
-\subsection{Metrics}
-\label{subsec:metrics}
+% \paragraph{Datatype alignment}
+% CogSys and NSFlow both operate on INT8 data, a choice reported to reduce
+% accuracy by only approximately 0.9\%~\cite{cogsys}. To ensure a fair comparison,
+% the CGRA mapping is adapted to the same datatype: eight 8-bit coefficients are
+% packed into a single 64-bit word in place of the two 32-bit coefficients used in
+% the baseline. For the circular kernels, this modifies the baseline latency to
+% \begin{equation}
+%     \mathrm{Latency}\;(\text{cycles}) =
+%     \frac{L}{32}\times\left(\frac{L}{8} + 7\right) + 9,
+%     \label{eq:int8-circ}
+% \end{equation}
+% where the multiplicative factor of 3 in the baseline expression is replaced by 1,
+% reflecting the reduced execution latency of a packed INT8 dot product, and the
+% $L/2$ term is updated to $L/8$ to account for the increased packing density.
+% Similarly, for cosine similarity,
+% \begin{equation}
+%     \mathrm{Latency}\;(\text{cycles}) =
+%     \frac{L}{4\times 8} + 7 + 3 = \frac{L}{32} + 10.
+%     \label{eq:int8-cos}
+% \end{equation}
 
-\subsubsection{Throughput per Processing Element}
-A direct comparison of absolute latency across platforms of substantially
-different scales would be misleading, as larger arrays can trivially achieve
-lower per-kernel latency by committing proportionally more hardware. To enable a
-scale-normalised comparison, the throughput per processing element (TP/PE) is
-adopted,
-\begin{equation}
-    \mathrm{TP/PE} = \frac{L\,/\,T}{N_{\mathrm{PE}}},
-    \label{eq:tppe}
-\end{equation}
-where $L$ is the vector length, $T$ the total kernel latency in cycles, and
-$N_{\mathrm{PE}}$ the total number of processing elements. This metric captures
-how efficiently each platform converts its hardware investment into useful
-throughput, independently of array scale. For the proposed CGRA,
-$N_{\mathrm{PE}} = 16$; for CogSys, $N_{\mathrm{PE}} = 16{,}384$; and for
-NSFlow, $N_{\mathrm{PE}} = 8{,}192$.
+% \subsection{Metrics}
+% \label{subsec:metrics}
 
-\subsubsection{Energy-Delay Product}
-While energy measures the total electrical work consumed to complete a
-computation, the energy-delay product (EDP) jointly penalises both energy
-consumption and execution latency,
-\begin{equation}
-    \mathrm{EDP} = \mathrm{Energy} \times t = \mathrm{Power} \times t^{2}.
-    \label{eq:edp}
-\end{equation}
-EDP is particularly valuable when neither energy nor latency alone tells the full
-story: a design that halves latency but doubles energy has the same energy
-efficiency as the baseline, yet EDP correctly identifies it as better, since the
-latency reduction squares in the denominator. It is therefore the preferred
-metric for comparing accelerator designs where both throughput and efficiency
-matter.
+% \subsubsection{Throughput per Processing Element}
+% A direct comparison of absolute latency across platforms of substantially
+% different scales would be misleading, as larger arrays can trivially achieve
+% lower per-kernel latency by committing proportionally more hardware. To enable a
+% scale-normalised comparison, the throughput per processing element (TP/PE) is
+% adopted,
+% \begin{equation}
+%     \mathrm{TP/PE} = \frac{L\,/\,T}{N_{\mathrm{PE}}},
+%     \label{eq:tppe}
+% \end{equation}
+% where $L$ is the vector length, $T$ the total kernel latency in cycles, and
+% $N_{\mathrm{PE}}$ the total number of processing elements. This metric captures
+% how efficiently each platform converts its hardware investment into useful
+% throughput, independently of array scale. For the proposed CGRA,
+% $N_{\mathrm{PE}} = 16$; for CogSys, $N_{\mathrm{PE}} = 16{,}384$; and for
+% NSFlow, $N_{\mathrm{PE}} = 8{,}192$.
 
-\section{Results}
-\label{sec:results}
+% \subsubsection{Energy-Delay Product}
+% While energy measures the total electrical work consumed to complete a
+% computation, the energy-delay product (EDP) jointly penalises both energy
+% consumption and execution latency,
+% \begin{equation}
+%     \mathrm{EDP} = \mathrm{Energy} \times t = \mathrm{Power} \times t^{2}.
+%     \label{eq:edp}
+% \end{equation}
+% EDP is particularly valuable when neither energy nor latency alone tells the full
+% story: a design that halves latency but doubles energy has the same energy
+% efficiency as the baseline, yet EDP correctly identifies it as better, since the
+% latency reduction squares in the denominator. It is therefore the preferred
+% metric for comparing accelerator designs where both throughput and efficiency
+% matter.
 
-\subsection{CGRA vs.\ ASIC and FPGA}
-\label{subsec:vs-asic-fpga}
+% \section{Results}
+% \label{sec:results}
 
-Fig.~\ref{fig:tppe} presents the TP/PE comparison between the proposed CGRA
-mapping, CogSys, and NSFlow across vector lengths, evaluated at $k \to \infty$
-to fully utilise the competing platforms. Even under this most favourable
-condition, the CGRA achieves substantially higher TP/PE across all evaluated
-vector lengths, decaying as $\mathcal{O}(1/\ell)$ due to the quadratic growth of
-latency relative to the linear growth of vector size. At the NVSA operating point
-of $\ell = 1{,}024$, the CGRA achieves a TP/PE of $138.89 \times 10^{-4}$, an
-improvement of $28\times$ over CogSys and $124\times$ over NSFlow. At vector
-lengths greater than 16{,}384, CogSys surpasses the CGRA as the quadratic latency
-growth eventually offsets the per-element efficiency advantage.
+% \subsection{CGRA vs.\ ASIC and FPGA}
+% \label{subsec:vs-asic-fpga}
 
-\begin{figure}[t]
-    \centering
-    % \includegraphics[width=\columnwidth]{figures/tppe.pdf}
-    \caption{TP/PE comparison between the proposed CGRA mapping, CogSys, and
-    NSFlow across vector lengths.}
-    \label{fig:tppe}
-\end{figure}
+% Fig.~\ref{fig:tppe} presents the TP/PE comparison between the proposed CGRA
+% mapping, CogSys, and NSFlow across vector lengths, evaluated at $k \to \infty$
+% to fully utilise the competing platforms. Even under this most favourable
+% condition, the CGRA achieves substantially higher TP/PE across all evaluated
+% vector lengths, decaying as $\mathcal{O}(1/L)$ due to the quadratic growth of
+% latency relative to the linear growth of vector size. At the NVSA operating point
+% of $L = 1{,}024$, the CGRA achieves a TP/PE of $138.89 \times 10^{-4}$, an
+% improvement of $28\times$ over CogSys and $124\times$ over NSFlow. At vector
+% lengths greater than 16{,}384, CogSys surpasses the CGRA as the quadratic latency
+% growth eventually offsets the per-element efficiency advantage.
 
-\subsection{CGRA vs.\ GPU}
-\label{subsec:vs-gpu}
+% \begin{figure}[t]
+%     \centering
+%     % \includegraphics[width=\columnwidth]{figures/tppe.pdf}
+%     \caption{TP/PE comparison between the proposed CGRA mapping, CogSys, and
+%     NSFlow across vector lengths.}
+%     \label{fig:tppe}
+% \end{figure}
 
-\subsubsection{Latency}
-For the circular kernels (Fig.~\ref{fig:gpu-latency}), GPU kernel launch overhead
-dominates at small vector lengths ($\ell \in \{16,\ldots,64\}$), where CUDA
-context management and memory allocation costs are fixed and irreducible. At
-mid-to-large vector lengths both GPU curves rise steeply, from approximately
-0.013--0.016\,ms at $\ell = 128$ to 0.747--1.297\,ms at $\ell = 2{,}048$,
-consistent with the $\mathcal{O}(d^{2})$ memory footprint of the circular
-kernels. The CGRA advantage peaks at $\ell = 512$ with a $13$--$14\times$ latency
-reduction, narrowing at $\ell = 2{,}048$ as the GPU scheduler becomes more
-efficient. For the cosine similarity kernel, the CGRA latency is remarkably flat,
-growing from only 0.001668\,ms at $\ell = 16$ to 0.002449\,ms at $\ell = 2{,}048$
----a $1.47\times$ increase over a $128\times$ increase in vector length---whereas
-the GPU latency grows substantially over the same range, driven by thread block
-scheduling, reduction tree synchronisation, and memory coalescing overhead.
+% \subsection{CGRA vs.\ GPU}
+% \label{subsec:vs-gpu}
 
-\begin{figure}[t]
-    \centering
-    % \includegraphics[width=\columnwidth]{figures/gpu_latency.pdf}
-    \caption{Latency comparison between the proposed CGRA mapping and the GPU
-    baseline for the circular and cosine similarity kernels.}
-    \label{fig:gpu-latency}
-\end{figure}
+% \subsubsection{Latency}
+% For the circular kernels (Fig.~\ref{fig:gpu-latency}), GPU kernel launch overhead
+% dominates at small vector lengths ($L \in \{16,\ldots,64\}$), where CUDA
+% context management and memory allocation costs are fixed and irreducible. At
+% mid-to-large vector lengths both GPU curves rise steeply, from approximately
+% 0.013--0.016\,ms at $L = 128$ to 0.747--1.297\,ms at $L = 2{,}048$,
+% consistent with the $\mathcal{O}(d^{2})$ memory footprint of the circular
+% kernels. The CGRA advantage peaks at $L = 512$ with a $13$--$14\times$ latency
+% reduction, narrowing at $L = 2{,}048$ as the GPU scheduler becomes more
+% efficient. For the cosine similarity kernel, the CGRA latency is remarkably flat,
+% growing from only 0.001668\,ms at $L = 16$ to 0.002449\,ms at $L = 2{,}048$
+% ---a $1.47\times$ increase over a $128\times$ increase in vector length---whereas
+% the GPU latency grows substantially over the same range, driven by thread block
+% scheduling, reduction tree synchronisation, and memory coalescing overhead.
 
-\subsubsection{Area and Energy}
-The baseline CGRA occupies 0.616\,mm$^{2}$, growing to 0.642\,mm$^{2}$ with the
-hardware extensions of Section~\ref{sec:circular}, an increase of only 4.2\%. The
-RTX 4050 Laptop GPU has a die area of approximately 200\,mm$^{2}$, over
-$300\times$ larger than the complete CGRA cluster. For the circular kernels, the
-baseline CGRA achieves an EDP of 10.7 to 34{,}624\,nJ$\cdot$ms across $\ell \in
-\{256,\ldots,2{,}048\}$, while the interleaved variant reduces this to 2.5 to
-5{,}954\,nJ$\cdot$ms, a $4.3$--$5.8\times$ improvement. The GPU EDP ranges from
-39{,}177 to 10{,}921{,}070\,nJ$\cdot$ms, exceeding the baseline CGRA by
-$315$--$4{,}918\times$ and the interleaved variant by $1{,}834$--$26{,}302\times$.
-For the cosine similarity kernel, the CGRA achieves an EDP of
-0.062--0.159\,nJ$\cdot$ms against 1{,}858--3{,}732\,nJ$\cdot$ms for the GPU, a
-$13{,}479$--$40{,}191\times$ advantage. These results confirm that the CGRA
-delivers orders-of-magnitude improvements in energy efficiency over the GPU
-baseline whilst occupying a fraction of the silicon area.
+% \begin{figure}[t]
+%     \centering
+%     % \includegraphics[width=\columnwidth]{figures/gpu_latency.pdf}
+%     \caption{Latency comparison between the proposed CGRA mapping and the GPU
+%     baseline for the circular and cosine similarity kernels.}
+%     \label{fig:gpu-latency}
+% \end{figure}
 
-\subsection{End-to-End Latency Estimate}
-\label{subsec:end-to-end}
+% \subsubsection{Area and Energy}
+% The baseline CGRA occupies 0.616\,mm$^{2}$, growing to 0.642\,mm$^{2}$ with the
+% hardware extensions of Section~\ref{sec:circular}, an increase of only 4.2\%. The
+% RTX 4050 Laptop GPU has a die area of approximately 200\,mm$^{2}$, over
+% $300\times$ larger than the complete CGRA cluster. For the circular kernels, the
+% baseline CGRA achieves an EDP of 10.7 to 34{,}624\,nJ$\cdot$ms across $L \in
+% \{256,\ldots,2{,}048\}$, while the interleaved variant reduces this to 2.5 to
+% 5{,}954\,nJ$\cdot$ms, a $4.3$--$5.8\times$ improvement. The GPU EDP ranges from
+% 39{,}177 to 10{,}921{,}070\,nJ$\cdot$ms, exceeding the baseline CGRA by
+% $315$--$4{,}918\times$ and the interleaved variant by $1{,}834$--$26{,}302\times$.
+% For the cosine similarity kernel, the CGRA achieves an EDP of
+% 0.062--0.159\,nJ$\cdot$ms against 1{,}858--3{,}732\,nJ$\cdot$ms for the GPU, a
+% $13{,}479$--$40{,}191\times$ advantage. These results confirm that the CGRA
+% delivers orders-of-magnitude improvements in energy efficiency over the GPU
+% baseline whilst occupying a fraction of the silicon area.
 
-An estimate of the overall impact on VSA backend latency is derived by
-multiplying the per-call CGRA execution times by the call counts from
-Section~\ref{sec:gpu} and summing. This estimate assumes shared memory between
-the GPU and CGRA, such that no additional data movement overhead is incurred.
-Under this assumption (Fig.~\ref{fig:backend}), the combined execution time of
-the three bottleneck kernels is reduced from 94.43\,ms to approximately 4.3\,ms,
-bringing the total VSA backend time from 123.89\,ms down to approximately 34\,ms.
-As a result, the non-bottleneck operations, which contributed only marginally to
-total runtime on the GPU, become the new dominant cost in the accelerated system.
+% \subsection{End-to-End Latency Estimate}
+% \label{subsec:end-to-end}
 
-\begin{figure}[t]
-    \centering
-    % \includegraphics[width=\columnwidth]{figures/backend_breakdown.pdf}
-    \caption{VSA backend runtime breakdown comparing the GPU baseline against the
-    estimated CGRA-accelerated runtime.}
-    \label{fig:backend}
-\end{figure}
+% An estimate of the overall impact on VSA backend latency is derived by
+% multiplying the per-call CGRA execution times by the call counts from
+% Section~\ref{sec:gpu} and summing. This estimate assumes shared memory between
+% the GPU and CGRA, such that no additional data movement overhead is incurred.
+% Under this assumption (Fig.~\ref{fig:backend}), the combined execution time of
+% the three bottleneck kernels is reduced from 94.43\,ms to approximately 4.3\,ms,
+% bringing the total VSA backend time from 123.89\,ms down to approximately 34\,ms.
+% As a result, the non-bottleneck operations, which contributed only marginally to
+% total runtime on the GPU, become the new dominant cost in the accelerated system.
+
+% \begin{figure}[t]
+%     \centering
+%     % \includegraphics[width=\columnwidth]{figures/backend_breakdown.pdf}
+%     \caption{VSA backend runtime breakdown comparing the GPU baseline against the
+%     estimated CGRA-accelerated runtime.}
+%     \label{fig:backend}
+% \end{figure}
 
 
-\section{Conclusion}
+% \section{Conclusion}
 
 
 
